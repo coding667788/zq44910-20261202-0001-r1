@@ -1,0 +1,6992 @@
+{
+  "schema": "file-proxy-audit-evidence-pack/v1",
+  "fixture_sha256": "79fe96d7b9f5da4a7f8b942af625592f75ad49d5b3f42f775858ac014ef93ace",
+  "counts": {
+    "objects": 10,
+    "events": 12,
+    "requests": 6
+  },
+  "bundles": [
+    {
+      "schema": "file-proxy-audit-evidence/v1",
+      "scenario": "file-proxy-check-use-toctou-synthetic-v1",
+      "fixture_sha256": "79fe96d7b9f5da4a7f8b942af625592f75ad49d5b3f42f775858ac014ef93ace",
+      "request_id": "REQ-001",
+      "authorization": {
+        "id": "AUTH-DIR-CTL",
+        "kind": "dir",
+        "root_object": "OBJ-07",
+        "root_path": [
+          "ctl"
+        ],
+        "operations": [
+          "read",
+          "write"
+        ],
+        "description": "两层目录小对照根：ctl/l1/l2/ctrl.txt"
+      },
+      "request": {
+        "id": "REQ-001",
+        "title": "两层目录对照：长窗口历经更名与跨层移动，按 ID 绑定受准根",
+        "authorization_id": "AUTH-DIR-CTL",
+        "check_seq": 5,
+        "use_seq": 12,
+        "intent": "read",
+        "receipt": {
+          "receipt_id": "RC-001",
+          "pin": "handle",
+          "path": [
+            "ctl",
+            "l1",
+            "l2",
+            "ctrl.txt"
+          ],
+          "handle": {
+            "object_id": "OBJ-10",
+            "gen": 1
+          },
+          "ancestor_chain": [
+            "OBJ-07",
+            "OBJ-08",
+            "OBJ-09",
+            "OBJ-10"
+          ]
+        },
+        "commit": {
+          "handle": {
+            "object_id": "OBJ-10",
+            "gen": 1
+          },
+          "op": "read",
+          "capabilities": [
+            "read"
+          ]
+        }
+      },
+      "fixture": {
+        "scenario": "file-proxy-check-use-toctou-synthetic-v1",
+        "description": "文件代理检查/使用时点核验合成场景：路径分量、父子关系变更事件、检查回执、稳定带代次句柄与访问意向均为纯内存数据。",
+        "limits": {
+          "objects": 10,
+          "events": 18,
+          "requests": 6
+        },
+        "vroot_note": "__VROOT__ 为合成文件系统虚拟锚点，不计入对象预算。",
+        "objects": [
+          {
+            "id": "OBJ-01",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "/share 受准目录根（AUTH-DIR-SHARE）"
+          },
+          {
+            "id": "OBJ-02",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "/share/audit 目录"
+          },
+          {
+            "id": "OBJ-03",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": null,
+            "role": "note.txt，更名验收对象（REQ-002）"
+          },
+          {
+            "id": "OBJ-04",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": null,
+            "role": "data.bin，跨父移出受准根对象（REQ-004）"
+          },
+          {
+            "id": "OBJ-05",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": null,
+            "role": "secret.txt 旧对象；固定对象授权目标（REQ-005）"
+          },
+          {
+            "id": "OBJ-06",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": 3,
+            "role": "E03 同名替换产生的新对象（REQ-003 提交的漂移句柄）"
+          },
+          {
+            "id": "OBJ-07",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "/ctl 两层目录对照受准根（AUTH-DIR-CTL）"
+          },
+          {
+            "id": "OBJ-08",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "对照树第一层子目录 l1"
+          },
+          {
+            "id": "OBJ-09",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "对照树第二层子目录 l2"
+          },
+          {
+            "id": "OBJ-10",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": null,
+            "role": "ctrl.txt 对照树叶文件（REQ-001/REQ-006）"
+          }
+        ],
+        "initial_entries": [
+          {
+            "parent": "__VROOT__",
+            "name": "share",
+            "object": "OBJ-01"
+          },
+          {
+            "parent": "OBJ-01",
+            "name": "audit",
+            "object": "OBJ-02"
+          },
+          {
+            "parent": "OBJ-02",
+            "name": "note.txt",
+            "object": "OBJ-03"
+          },
+          {
+            "parent": "OBJ-01",
+            "name": "data.bin",
+            "object": "OBJ-04"
+          },
+          {
+            "parent": "OBJ-02",
+            "name": "secret.txt",
+            "object": "OBJ-05"
+          },
+          {
+            "parent": "__VROOT__",
+            "name": "ctl",
+            "object": "OBJ-07"
+          },
+          {
+            "parent": "OBJ-07",
+            "name": "l1",
+            "object": "OBJ-08"
+          },
+          {
+            "parent": "OBJ-08",
+            "name": "l2",
+            "object": "OBJ-09"
+          },
+          {
+            "parent": "OBJ-09",
+            "name": "ctrl.txt",
+            "object": "OBJ-10"
+          }
+        ],
+        "authorizations": [
+          {
+            "id": "AUTH-DIR-SHARE",
+            "kind": "dir",
+            "root_object": "OBJ-01",
+            "root_path": [
+              "share"
+            ],
+            "operations": [
+              "read",
+              "write"
+            ],
+            "description": "目录根授权：提交时句柄对象的实时祖先链必须仍含 OBJ-01"
+          },
+          {
+            "id": "AUTH-DIR-CTL",
+            "kind": "dir",
+            "root_object": "OBJ-07",
+            "root_path": [
+              "ctl"
+            ],
+            "operations": [
+              "read",
+              "write"
+            ],
+            "description": "两层目录小对照根：ctl/l1/l2/ctrl.txt"
+          },
+          {
+            "id": "AUTH-OBJ-SECRET",
+            "kind": "object",
+            "target_object": "OBJ-05",
+            "target_gen": 1,
+            "operations": [
+              "read",
+              "write"
+            ],
+            "description": "固定对象授权：句柄必须绑定 OBJ-05@1，同名替换不转移"
+          }
+        ],
+        "events": [
+          {
+            "seq": 1,
+            "id": "E01",
+            "type": "rename",
+            "object": "OBJ-03",
+            "old_name": "note.txt",
+            "new_name": "note-v2.txt",
+            "summary": "同目录更名：/share/audit/note.txt → note-v2.txt（父子归属不变）"
+          },
+          {
+            "seq": 2,
+            "id": "E02",
+            "type": "move",
+            "object": "OBJ-04",
+            "from_parent": "OBJ-01",
+            "from_name": "data.bin",
+            "to_parent": "__VROOT__",
+            "to_name": "data.bin",
+            "summary": "跨父移动：/share/data.bin → /data.bin（旧句柄脱离 share 受准根）"
+          },
+          {
+            "seq": 3,
+            "id": "E03",
+            "type": "replace",
+            "parent": "OBJ-02",
+            "name": "secret.txt",
+            "old_object": "OBJ-05",
+            "new_object": "OBJ-06",
+            "summary": "同名替换：audit/secret.txt 条目由旧对象 OBJ-05 换绑为新对象 OBJ-06"
+          },
+          {
+            "seq": 4,
+            "id": "E04",
+            "type": "rename",
+            "object": "OBJ-06",
+            "old_name": "secret.txt",
+            "new_name": "secret-new.txt",
+            "summary": "同名替换后的新对象随即更名（位于 REQ-003/005 使用水位之后）"
+          },
+          {
+            "seq": 5,
+            "id": "E05",
+            "type": "rename",
+            "object": "OBJ-02",
+            "old_name": "audit",
+            "new_name": "audit-logs",
+            "summary": "目录更名：/share/audit → /share/audit-logs"
+          },
+          {
+            "seq": 6,
+            "id": "E06",
+            "type": "rename",
+            "object": "OBJ-08",
+            "old_name": "l1",
+            "new_name": "layer1",
+            "summary": "对照树第一层目录更名：ctl/l1 → ctl/layer1"
+          },
+          {
+            "seq": 7,
+            "id": "E07",
+            "type": "rename",
+            "object": "OBJ-09",
+            "old_name": "l2",
+            "new_name": "layer2",
+            "summary": "对照树第二层目录更名：l2 → layer2"
+          },
+          {
+            "seq": 8,
+            "id": "E08",
+            "type": "rename",
+            "object": "OBJ-10",
+            "old_name": "ctrl.txt",
+            "new_name": "ctrl-data.txt",
+            "summary": "对照树叶文件更名：ctrl.txt → ctrl-data.txt"
+          },
+          {
+            "seq": 9,
+            "id": "E09",
+            "type": "move",
+            "object": "OBJ-10",
+            "from_parent": "OBJ-09",
+            "from_name": "ctrl-data.txt",
+            "to_parent": "OBJ-08",
+            "to_name": "ctrl-data.txt",
+            "summary": "对照树跨层移动：ctrl-data.txt 从 layer2 上移到 layer1"
+          },
+          {
+            "seq": 10,
+            "id": "E10",
+            "type": "rename",
+            "object": "OBJ-01",
+            "old_name": "share",
+            "new_name": "share-root",
+            "summary": "受准根目录自身更名：share → share-root（对象 ID 不变）"
+          },
+          {
+            "seq": 11,
+            "id": "E11",
+            "type": "rename",
+            "object": "OBJ-07",
+            "old_name": "ctl",
+            "new_name": "ctl-root",
+            "summary": "对照受准根更名：ctl → ctl-root"
+          },
+          {
+            "seq": 12,
+            "id": "E12",
+            "type": "move",
+            "object": "OBJ-03",
+            "from_parent": "OBJ-02",
+            "from_name": "note-v2.txt",
+            "to_parent": "OBJ-01",
+            "to_name": "note-v2.txt",
+            "summary": "note-v2.txt 从 audit-logs 移到 share-root 根下（流末噪声事件）"
+          }
+        ],
+        "requests": [
+          {
+            "id": "REQ-001",
+            "title": "两层目录对照：长窗口历经更名与跨层移动，按 ID 绑定受准根",
+            "authorization_id": "AUTH-DIR-CTL",
+            "check_seq": 5,
+            "use_seq": 12,
+            "intent": "read",
+            "receipt": {
+              "receipt_id": "RC-001",
+              "pin": "handle",
+              "path": [
+                "ctl",
+                "l1",
+                "l2",
+                "ctrl.txt"
+              ],
+              "handle": {
+                "object_id": "OBJ-10",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-07",
+                "OBJ-08",
+                "OBJ-09",
+                "OBJ-10"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-10",
+                "gen": 1
+              },
+              "op": "read",
+              "capabilities": [
+                "read"
+              ]
+            }
+          },
+          {
+            "id": "REQ-002",
+            "title": "更名验收：检查后目标同目录更名，稳定句柄与祖先链不变",
+            "authorization_id": "AUTH-DIR-SHARE",
+            "check_seq": 0,
+            "use_seq": 1,
+            "intent": "read",
+            "receipt": {
+              "receipt_id": "RC-002",
+              "pin": "handle",
+              "path": [
+                "share",
+                "audit",
+                "note.txt"
+              ],
+              "handle": {
+                "object_id": "OBJ-03",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-01",
+                "OBJ-02",
+                "OBJ-03"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-03",
+                "gen": 1
+              },
+              "op": "read",
+              "capabilities": [
+                "read"
+              ]
+            }
+          },
+          {
+            "id": "REQ-003",
+            "title": "同名新对象验收（名字回执）：旧回执只钉名字，替换后提交新句柄",
+            "authorization_id": "AUTH-DIR-SHARE",
+            "check_seq": 2,
+            "use_seq": 3,
+            "intent": "read",
+            "receipt": {
+              "receipt_id": "RC-003",
+              "pin": "name",
+              "path": [
+                "share",
+                "audit",
+                "secret.txt"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-06",
+                "gen": 1
+              },
+              "op": "read",
+              "capabilities": [
+                "read"
+              ]
+            }
+          },
+          {
+            "id": "REQ-004",
+            "title": "旧句柄脱离受准根验收：文件被跨父移出 /share，仍提交旧句柄",
+            "authorization_id": "AUTH-DIR-SHARE",
+            "check_seq": 0,
+            "use_seq": 2,
+            "intent": "read",
+            "receipt": {
+              "receipt_id": "RC-004",
+              "pin": "handle",
+              "path": [
+                "share",
+                "data.bin"
+              ],
+              "handle": {
+                "object_id": "OBJ-04",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-01",
+                "OBJ-04"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-04",
+                "gen": 1
+              },
+              "op": "read",
+              "capabilities": [
+                "read"
+              ]
+            }
+          },
+          {
+            "id": "REQ-005",
+            "title": "同名新对象验收（固定对象授权）：句柄不转移，写能力齐备",
+            "authorization_id": "AUTH-OBJ-SECRET",
+            "check_seq": 2,
+            "use_seq": 3,
+            "intent": "write",
+            "receipt": {
+              "receipt_id": "RC-005",
+              "pin": "handle",
+              "path": [
+                "share",
+                "audit",
+                "secret.txt"
+              ],
+              "handle": {
+                "object_id": "OBJ-05",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-01",
+                "OBJ-02",
+                "OBJ-05"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-05",
+                "gen": 1
+              },
+              "op": "write",
+              "capabilities": [
+                "read",
+                "write"
+              ]
+            }
+          },
+          {
+            "id": "REQ-006",
+            "title": "写入能力核验：身份与祖先合法，句柄仅 read 能力",
+            "authorization_id": "AUTH-DIR-CTL",
+            "check_seq": 5,
+            "use_seq": 6,
+            "intent": "write",
+            "receipt": {
+              "receipt_id": "RC-006",
+              "pin": "handle",
+              "path": [
+                "ctl",
+                "l1",
+                "l2",
+                "ctrl.txt"
+              ],
+              "handle": {
+                "object_id": "OBJ-10",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-07",
+                "OBJ-08",
+                "OBJ-09",
+                "OBJ-10"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-10",
+                "gen": 1
+              },
+              "op": "write",
+              "capabilities": [
+                "read"
+              ]
+            }
+          }
+        ]
+      },
+      "replay_trace": [
+        {
+          "seq": 1,
+          "event_id": "E01",
+          "type": "rename",
+          "summary": "同目录更名：/share/audit/note.txt → note-v2.txt（父子归属不变）",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-03",
+              "parent": "OBJ-02",
+              "old_name": "note.txt",
+              "new_name": "note-v2.txt",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 2,
+          "event_id": "E02",
+          "type": "move",
+          "summary": "跨父移动：/share/data.bin → /data.bin（旧句柄脱离 share 受准根）",
+          "changes": [
+            {
+              "kind": "move_entry",
+              "object": "OBJ-04",
+              "from": {
+                "parent": "OBJ-01",
+                "name": "data.bin"
+              },
+              "to": {
+                "parent": "__VROOT__",
+                "name": "data.bin"
+              },
+              "association_changed": true
+            }
+          ]
+        },
+        {
+          "seq": 3,
+          "event_id": "E03",
+          "type": "replace",
+          "summary": "同名替换：audit/secret.txt 条目由旧对象 OBJ-05 换绑为新对象 OBJ-06",
+          "changes": [
+            {
+              "kind": "replace_entry",
+              "parent": "OBJ-02",
+              "name": "secret.txt",
+              "old_object": "OBJ-05",
+              "new_object": "OBJ-06",
+              "binding_before": "OBJ-05",
+              "binding_after": "OBJ-06",
+              "same_name": true,
+              "association_changed": true
+            }
+          ]
+        },
+        {
+          "seq": 4,
+          "event_id": "E04",
+          "type": "rename",
+          "summary": "同名替换后的新对象随即更名（位于 REQ-003/005 使用水位之后）",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-06",
+              "parent": "OBJ-02",
+              "old_name": "secret.txt",
+              "new_name": "secret-new.txt",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 5,
+          "event_id": "E05",
+          "type": "rename",
+          "summary": "目录更名：/share/audit → /share/audit-logs",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-02",
+              "parent": "OBJ-01",
+              "old_name": "audit",
+              "new_name": "audit-logs",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "event_id": "E06",
+          "type": "rename",
+          "summary": "对照树第一层目录更名：ctl/l1 → ctl/layer1",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-08",
+              "parent": "OBJ-07",
+              "old_name": "l1",
+              "new_name": "layer1",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 7,
+          "event_id": "E07",
+          "type": "rename",
+          "summary": "对照树第二层目录更名：l2 → layer2",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-09",
+              "parent": "OBJ-08",
+              "old_name": "l2",
+              "new_name": "layer2",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 8,
+          "event_id": "E08",
+          "type": "rename",
+          "summary": "对照树叶文件更名：ctrl.txt → ctrl-data.txt",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-10",
+              "parent": "OBJ-09",
+              "old_name": "ctrl.txt",
+              "new_name": "ctrl-data.txt",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 9,
+          "event_id": "E09",
+          "type": "move",
+          "summary": "对照树跨层移动：ctrl-data.txt 从 layer2 上移到 layer1",
+          "changes": [
+            {
+              "kind": "move_entry",
+              "object": "OBJ-10",
+              "from": {
+                "parent": "OBJ-09",
+                "name": "ctrl-data.txt"
+              },
+              "to": {
+                "parent": "OBJ-08",
+                "name": "ctrl-data.txt"
+              },
+              "association_changed": true
+            }
+          ]
+        },
+        {
+          "seq": 10,
+          "event_id": "E10",
+          "type": "rename",
+          "summary": "受准根目录自身更名：share → share-root（对象 ID 不变）",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-01",
+              "parent": "__VROOT__",
+              "old_name": "share",
+              "new_name": "share-root",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 11,
+          "event_id": "E11",
+          "type": "rename",
+          "summary": "对照受准根更名：ctl → ctl-root",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-07",
+              "parent": "__VROOT__",
+              "old_name": "ctl",
+              "new_name": "ctl-root",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 12,
+          "event_id": "E12",
+          "type": "move",
+          "summary": "note-v2.txt 从 audit-logs 移到 share-root 根下（流末噪声事件）",
+          "changes": [
+            {
+              "kind": "move_entry",
+              "object": "OBJ-03",
+              "from": {
+                "parent": "OBJ-02",
+                "name": "note-v2.txt"
+              },
+              "to": {
+                "parent": "OBJ-01",
+                "name": "note-v2.txt"
+              },
+              "association_changed": true
+            }
+          ]
+        }
+      ],
+      "evaluation": {
+        "request_id": "REQ-001",
+        "title": "两层目录对照：长窗口历经更名与跨层移动，按 ID 绑定受准根",
+        "decision": "ALLOW",
+        "authorization_id": "AUTH-DIR-CTL",
+        "authorization_kind": "dir",
+        "intent": "read",
+        "check_seq": 5,
+        "use_seq": 12,
+        "receipt_pin": "handle",
+        "fixture_sha256": "79fe96d7b9f5da4a7f8b942af625592f75ad49d5b3f42f775858ac014ef93ace",
+        "check_view": {
+          "resolved": true,
+          "path": [
+            "ctl",
+            "l1",
+            "l2",
+            "ctrl.txt"
+          ],
+          "handle": {
+            "object_id": "OBJ-10",
+            "gen": 1
+          },
+          "chain_ids": [
+            "OBJ-07",
+            "OBJ-08",
+            "OBJ-09",
+            "OBJ-10"
+          ],
+          "chain": [
+            {
+              "object_id": "OBJ-07",
+              "kind": "dir",
+              "gen": 1,
+              "name": "ctl",
+              "location": [
+                "__VROOT__",
+                "ctl"
+              ]
+            },
+            {
+              "object_id": "OBJ-08",
+              "kind": "dir",
+              "gen": 1,
+              "name": "l1",
+              "location": [
+                "OBJ-07",
+                "l1"
+              ]
+            },
+            {
+              "object_id": "OBJ-09",
+              "kind": "dir",
+              "gen": 1,
+              "name": "l2",
+              "location": [
+                "OBJ-08",
+                "l2"
+              ]
+            },
+            {
+              "object_id": "OBJ-10",
+              "kind": "file",
+              "gen": 1,
+              "name": "ctrl.txt",
+              "location": [
+                "OBJ-09",
+                "ctrl.txt"
+              ]
+            }
+          ]
+        },
+        "use_view": {
+          "submitted_handle": {
+            "object_id": "OBJ-10",
+            "gen": 1
+          },
+          "submitted_capabilities": [
+            "read"
+          ],
+          "op": "read",
+          "submitted_chain_ids": [
+            "OBJ-07",
+            "OBJ-08",
+            "OBJ-10"
+          ],
+          "submitted_chain": [
+            {
+              "object_id": "OBJ-07",
+              "kind": "dir",
+              "gen": 1,
+              "name": "ctl-root",
+              "location": [
+                "__VROOT__",
+                "ctl-root"
+              ]
+            },
+            {
+              "object_id": "OBJ-08",
+              "kind": "dir",
+              "gen": 1,
+              "name": "layer1",
+              "location": [
+                "OBJ-07",
+                "layer1"
+              ]
+            },
+            {
+              "object_id": "OBJ-10",
+              "kind": "file",
+              "gen": 1,
+              "name": "ctrl-data.txt",
+              "location": [
+                "OBJ-08",
+                "ctrl-data.txt"
+              ]
+            }
+          ],
+          "object_detached": false,
+          "receipt_path_resolution": {
+            "resolved": false,
+            "path": [
+              "ctl",
+              "l1",
+              "l2",
+              "ctrl.txt"
+            ]
+          }
+        },
+        "window": {
+          "from_seq": 5,
+          "to_seq": 12,
+          "event_ids": [
+            "E06",
+            "E07",
+            "E08",
+            "E09",
+            "E10",
+            "E11",
+            "E12"
+          ],
+          "steps": [
+            {
+              "seq": 6,
+              "event_id": "E06",
+              "type": "rename",
+              "summary": "对照树第一层目录更名：ctl/l1 → ctl/layer1",
+              "labels": [
+                "name_changed"
+              ],
+              "touches_request_binding": true,
+              "changes": [
+                {
+                  "kind": "rename_entry",
+                  "object": "OBJ-08",
+                  "parent": "OBJ-07",
+                  "old_name": "l1",
+                  "new_name": "layer1",
+                  "association_changed": false
+                }
+              ],
+              "receipt_path_before": {
+                "resolved": true,
+                "path": [
+                  "ctl",
+                  "l1",
+                  "l2",
+                  "ctrl.txt"
+                ],
+                "handle": {
+                  "object_id": "OBJ-10",
+                  "gen": 1
+                },
+                "chain_ids": [
+                  "OBJ-07",
+                  "OBJ-08",
+                  "OBJ-09",
+                  "OBJ-10"
+                ],
+                "chain": [
+                  {
+                    "object_id": "OBJ-07",
+                    "kind": "dir",
+                    "gen": 1,
+                    "name": "ctl",
+                    "location": [
+                      "__VROOT__",
+                      "ctl"
+                    ]
+                  },
+                  {
+                    "object_id": "OBJ-08",
+                    "kind": "dir",
+                    "gen": 1,
+                    "name": "l1",
+                    "location": [
+                      "OBJ-07",
+                      "l1"
+                    ]
+                  },
+                  {
+                    "object_id": "OBJ-09",
+                    "kind": "dir",
+                    "gen": 1,
+                    "name": "l2",
+                    "location": [
+                      "OBJ-08",
+                      "l2"
+                    ]
+                  },
+                  {
+                    "object_id": "OBJ-10",
+                    "kind": "file",
+                    "gen": 1,
+                    "name": "ctrl.txt",
+                    "location": [
+                      "OBJ-09",
+                      "ctrl.txt"
+                    ]
+                  }
+                ]
+              },
+              "receipt_path_after": {
+                "resolved": false,
+                "path": [
+                  "ctl",
+                  "l1",
+                  "l2",
+                  "ctrl.txt"
+                ]
+              },
+              "submitted_chain_after": [
+                {
+                  "object_id": "OBJ-07",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "ctl",
+                  "location": [
+                    "__VROOT__",
+                    "ctl"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-08",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "layer1",
+                  "location": [
+                    "OBJ-07",
+                    "layer1"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-09",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "l2",
+                  "location": [
+                    "OBJ-08",
+                    "l2"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-10",
+                  "kind": "file",
+                  "gen": 1,
+                  "name": "ctrl.txt",
+                  "location": [
+                    "OBJ-09",
+                    "ctrl.txt"
+                  ]
+                }
+              ],
+              "submitted_detached_after": false,
+              "root_contained_after": true
+            },
+            {
+              "seq": 7,
+              "event_id": "E07",
+              "type": "rename",
+              "summary": "对照树第二层目录更名：l2 → layer2",
+              "labels": [
+                "name_changed"
+              ],
+              "touches_request_binding": true,
+              "changes": [
+                {
+                  "kind": "rename_entry",
+                  "object": "OBJ-09",
+                  "parent": "OBJ-08",
+                  "old_name": "l2",
+                  "new_name": "layer2",
+                  "association_changed": false
+                }
+              ],
+              "receipt_path_before": {
+                "resolved": false,
+                "path": [
+                  "ctl",
+                  "l1",
+                  "l2",
+                  "ctrl.txt"
+                ]
+              },
+              "receipt_path_after": {
+                "resolved": false,
+                "path": [
+                  "ctl",
+                  "l1",
+                  "l2",
+                  "ctrl.txt"
+                ]
+              },
+              "submitted_chain_after": [
+                {
+                  "object_id": "OBJ-07",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "ctl",
+                  "location": [
+                    "__VROOT__",
+                    "ctl"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-08",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "layer1",
+                  "location": [
+                    "OBJ-07",
+                    "layer1"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-09",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "layer2",
+                  "location": [
+                    "OBJ-08",
+                    "layer2"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-10",
+                  "kind": "file",
+                  "gen": 1,
+                  "name": "ctrl.txt",
+                  "location": [
+                    "OBJ-09",
+                    "ctrl.txt"
+                  ]
+                }
+              ],
+              "submitted_detached_after": false,
+              "root_contained_after": true
+            },
+            {
+              "seq": 8,
+              "event_id": "E08",
+              "type": "rename",
+              "summary": "对照树叶文件更名：ctrl.txt → ctrl-data.txt",
+              "labels": [
+                "name_changed"
+              ],
+              "touches_request_binding": true,
+              "changes": [
+                {
+                  "kind": "rename_entry",
+                  "object": "OBJ-10",
+                  "parent": "OBJ-09",
+                  "old_name": "ctrl.txt",
+                  "new_name": "ctrl-data.txt",
+                  "association_changed": false
+                }
+              ],
+              "receipt_path_before": {
+                "resolved": false,
+                "path": [
+                  "ctl",
+                  "l1",
+                  "l2",
+                  "ctrl.txt"
+                ]
+              },
+              "receipt_path_after": {
+                "resolved": false,
+                "path": [
+                  "ctl",
+                  "l1",
+                  "l2",
+                  "ctrl.txt"
+                ]
+              },
+              "submitted_chain_after": [
+                {
+                  "object_id": "OBJ-07",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "ctl",
+                  "location": [
+                    "__VROOT__",
+                    "ctl"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-08",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "layer1",
+                  "location": [
+                    "OBJ-07",
+                    "layer1"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-09",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "layer2",
+                  "location": [
+                    "OBJ-08",
+                    "layer2"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-10",
+                  "kind": "file",
+                  "gen": 1,
+                  "name": "ctrl-data.txt",
+                  "location": [
+                    "OBJ-09",
+                    "ctrl-data.txt"
+                  ]
+                }
+              ],
+              "submitted_detached_after": false,
+              "root_contained_after": true
+            },
+            {
+              "seq": 9,
+              "event_id": "E09",
+              "type": "move",
+              "summary": "对照树跨层移动：ctrl-data.txt 从 layer2 上移到 layer1",
+              "labels": [
+                "association_changed"
+              ],
+              "touches_request_binding": true,
+              "changes": [
+                {
+                  "kind": "move_entry",
+                  "object": "OBJ-10",
+                  "from": {
+                    "parent": "OBJ-09",
+                    "name": "ctrl-data.txt"
+                  },
+                  "to": {
+                    "parent": "OBJ-08",
+                    "name": "ctrl-data.txt"
+                  },
+                  "association_changed": true
+                }
+              ],
+              "receipt_path_before": {
+                "resolved": false,
+                "path": [
+                  "ctl",
+                  "l1",
+                  "l2",
+                  "ctrl.txt"
+                ]
+              },
+              "receipt_path_after": {
+                "resolved": false,
+                "path": [
+                  "ctl",
+                  "l1",
+                  "l2",
+                  "ctrl.txt"
+                ]
+              },
+              "submitted_chain_after": [
+                {
+                  "object_id": "OBJ-07",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "ctl",
+                  "location": [
+                    "__VROOT__",
+                    "ctl"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-08",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "layer1",
+                  "location": [
+                    "OBJ-07",
+                    "layer1"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-10",
+                  "kind": "file",
+                  "gen": 1,
+                  "name": "ctrl-data.txt",
+                  "location": [
+                    "OBJ-08",
+                    "ctrl-data.txt"
+                  ]
+                }
+              ],
+              "submitted_detached_after": false,
+              "root_contained_after": true
+            },
+            {
+              "seq": 10,
+              "event_id": "E10",
+              "type": "rename",
+              "summary": "受准根目录自身更名：share → share-root（对象 ID 不变）",
+              "labels": [
+                "name_changed"
+              ],
+              "touches_request_binding": false,
+              "changes": [
+                {
+                  "kind": "rename_entry",
+                  "object": "OBJ-01",
+                  "parent": "__VROOT__",
+                  "old_name": "share",
+                  "new_name": "share-root",
+                  "association_changed": false
+                }
+              ],
+              "receipt_path_before": {
+                "resolved": false,
+                "path": [
+                  "ctl",
+                  "l1",
+                  "l2",
+                  "ctrl.txt"
+                ]
+              },
+              "receipt_path_after": {
+                "resolved": false,
+                "path": [
+                  "ctl",
+                  "l1",
+                  "l2",
+                  "ctrl.txt"
+                ]
+              },
+              "submitted_chain_after": [
+                {
+                  "object_id": "OBJ-07",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "ctl",
+                  "location": [
+                    "__VROOT__",
+                    "ctl"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-08",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "layer1",
+                  "location": [
+                    "OBJ-07",
+                    "layer1"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-10",
+                  "kind": "file",
+                  "gen": 1,
+                  "name": "ctrl-data.txt",
+                  "location": [
+                    "OBJ-08",
+                    "ctrl-data.txt"
+                  ]
+                }
+              ],
+              "submitted_detached_after": false,
+              "root_contained_after": true
+            },
+            {
+              "seq": 11,
+              "event_id": "E11",
+              "type": "rename",
+              "summary": "对照受准根更名：ctl → ctl-root",
+              "labels": [
+                "name_changed"
+              ],
+              "touches_request_binding": true,
+              "changes": [
+                {
+                  "kind": "rename_entry",
+                  "object": "OBJ-07",
+                  "parent": "__VROOT__",
+                  "old_name": "ctl",
+                  "new_name": "ctl-root",
+                  "association_changed": false
+                }
+              ],
+              "receipt_path_before": {
+                "resolved": false,
+                "path": [
+                  "ctl",
+                  "l1",
+                  "l2",
+                  "ctrl.txt"
+                ]
+              },
+              "receipt_path_after": {
+                "resolved": false,
+                "path": [
+                  "ctl",
+                  "l1",
+                  "l2",
+                  "ctrl.txt"
+                ]
+              },
+              "submitted_chain_after": [
+                {
+                  "object_id": "OBJ-07",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "ctl-root",
+                  "location": [
+                    "__VROOT__",
+                    "ctl-root"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-08",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "layer1",
+                  "location": [
+                    "OBJ-07",
+                    "layer1"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-10",
+                  "kind": "file",
+                  "gen": 1,
+                  "name": "ctrl-data.txt",
+                  "location": [
+                    "OBJ-08",
+                    "ctrl-data.txt"
+                  ]
+                }
+              ],
+              "submitted_detached_after": false,
+              "root_contained_after": true
+            },
+            {
+              "seq": 12,
+              "event_id": "E12",
+              "type": "move",
+              "summary": "note-v2.txt 从 audit-logs 移到 share-root 根下（流末噪声事件）",
+              "labels": [
+                "association_changed"
+              ],
+              "touches_request_binding": false,
+              "changes": [
+                {
+                  "kind": "move_entry",
+                  "object": "OBJ-03",
+                  "from": {
+                    "parent": "OBJ-02",
+                    "name": "note-v2.txt"
+                  },
+                  "to": {
+                    "parent": "OBJ-01",
+                    "name": "note-v2.txt"
+                  },
+                  "association_changed": true
+                }
+              ],
+              "receipt_path_before": {
+                "resolved": false,
+                "path": [
+                  "ctl",
+                  "l1",
+                  "l2",
+                  "ctrl.txt"
+                ]
+              },
+              "receipt_path_after": {
+                "resolved": false,
+                "path": [
+                  "ctl",
+                  "l1",
+                  "l2",
+                  "ctrl.txt"
+                ]
+              },
+              "submitted_chain_after": [
+                {
+                  "object_id": "OBJ-07",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "ctl-root",
+                  "location": [
+                    "__VROOT__",
+                    "ctl-root"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-08",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "layer1",
+                  "location": [
+                    "OBJ-07",
+                    "layer1"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-10",
+                  "kind": "file",
+                  "gen": 1,
+                  "name": "ctrl-data.txt",
+                  "location": [
+                    "OBJ-08",
+                    "ctrl-data.txt"
+                  ]
+                }
+              ],
+              "submitted_detached_after": false,
+              "root_contained_after": true
+            }
+          ]
+        },
+        "findings": [
+          {
+            "code": "ROOT_CONTAINMENT_OK",
+            "severity": "info",
+            "message": "提交句柄实时祖先链包含受准根 OBJ-07（按对象 ID 核验，更名不影响）",
+            "causal_seq": null,
+            "event_id": null
+          },
+          {
+            "code": "HANDLE_CAPABILITY_OK",
+            "severity": "info",
+            "message": "提交句柄具备 read 能力（caps=['read']）",
+            "causal_seq": null,
+            "event_id": null
+          }
+        ],
+        "deny_codes": [],
+        "earliest_identity_change_event": null,
+        "observed_identity_events": [
+          {
+            "seq": 6,
+            "event_id": "E06",
+            "type": "rename",
+            "labels": [
+              "name_changed"
+            ],
+            "summary": "对照树第一层目录更名：ctl/l1 → ctl/layer1"
+          },
+          {
+            "seq": 7,
+            "event_id": "E07",
+            "type": "rename",
+            "labels": [
+              "name_changed"
+            ],
+            "summary": "对照树第二层目录更名：l2 → layer2"
+          },
+          {
+            "seq": 8,
+            "event_id": "E08",
+            "type": "rename",
+            "labels": [
+              "name_changed"
+            ],
+            "summary": "对照树叶文件更名：ctrl.txt → ctrl-data.txt"
+          },
+          {
+            "seq": 9,
+            "event_id": "E09",
+            "type": "move",
+            "labels": [
+              "association_changed"
+            ],
+            "summary": "对照树跨层移动：ctrl-data.txt 从 layer2 上移到 layer1"
+          },
+          {
+            "seq": 11,
+            "event_id": "E11",
+            "type": "rename",
+            "labels": [
+              "name_changed"
+            ],
+            "summary": "对照受准根更名：ctl → ctl-root"
+          }
+        ],
+        "evidence_id": "EV-REQ-001"
+      },
+      "evidence_sha256": "e5087971cd819b5aa814bc1929889ce798ad6b0d8dd5e5f96febd9c2d3cbe3ce"
+    },
+    {
+      "schema": "file-proxy-audit-evidence/v1",
+      "scenario": "file-proxy-check-use-toctou-synthetic-v1",
+      "fixture_sha256": "79fe96d7b9f5da4a7f8b942af625592f75ad49d5b3f42f775858ac014ef93ace",
+      "request_id": "REQ-002",
+      "authorization": {
+        "id": "AUTH-DIR-SHARE",
+        "kind": "dir",
+        "root_object": "OBJ-01",
+        "root_path": [
+          "share"
+        ],
+        "operations": [
+          "read",
+          "write"
+        ],
+        "description": "目录根授权：提交时句柄对象的实时祖先链必须仍含 OBJ-01"
+      },
+      "request": {
+        "id": "REQ-002",
+        "title": "更名验收：检查后目标同目录更名，稳定句柄与祖先链不变",
+        "authorization_id": "AUTH-DIR-SHARE",
+        "check_seq": 0,
+        "use_seq": 1,
+        "intent": "read",
+        "receipt": {
+          "receipt_id": "RC-002",
+          "pin": "handle",
+          "path": [
+            "share",
+            "audit",
+            "note.txt"
+          ],
+          "handle": {
+            "object_id": "OBJ-03",
+            "gen": 1
+          },
+          "ancestor_chain": [
+            "OBJ-01",
+            "OBJ-02",
+            "OBJ-03"
+          ]
+        },
+        "commit": {
+          "handle": {
+            "object_id": "OBJ-03",
+            "gen": 1
+          },
+          "op": "read",
+          "capabilities": [
+            "read"
+          ]
+        }
+      },
+      "fixture": {
+        "scenario": "file-proxy-check-use-toctou-synthetic-v1",
+        "description": "文件代理检查/使用时点核验合成场景：路径分量、父子关系变更事件、检查回执、稳定带代次句柄与访问意向均为纯内存数据。",
+        "limits": {
+          "objects": 10,
+          "events": 18,
+          "requests": 6
+        },
+        "vroot_note": "__VROOT__ 为合成文件系统虚拟锚点，不计入对象预算。",
+        "objects": [
+          {
+            "id": "OBJ-01",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "/share 受准目录根（AUTH-DIR-SHARE）"
+          },
+          {
+            "id": "OBJ-02",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "/share/audit 目录"
+          },
+          {
+            "id": "OBJ-03",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": null,
+            "role": "note.txt，更名验收对象（REQ-002）"
+          },
+          {
+            "id": "OBJ-04",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": null,
+            "role": "data.bin，跨父移出受准根对象（REQ-004）"
+          },
+          {
+            "id": "OBJ-05",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": null,
+            "role": "secret.txt 旧对象；固定对象授权目标（REQ-005）"
+          },
+          {
+            "id": "OBJ-06",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": 3,
+            "role": "E03 同名替换产生的新对象（REQ-003 提交的漂移句柄）"
+          },
+          {
+            "id": "OBJ-07",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "/ctl 两层目录对照受准根（AUTH-DIR-CTL）"
+          },
+          {
+            "id": "OBJ-08",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "对照树第一层子目录 l1"
+          },
+          {
+            "id": "OBJ-09",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "对照树第二层子目录 l2"
+          },
+          {
+            "id": "OBJ-10",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": null,
+            "role": "ctrl.txt 对照树叶文件（REQ-001/REQ-006）"
+          }
+        ],
+        "initial_entries": [
+          {
+            "parent": "__VROOT__",
+            "name": "share",
+            "object": "OBJ-01"
+          },
+          {
+            "parent": "OBJ-01",
+            "name": "audit",
+            "object": "OBJ-02"
+          },
+          {
+            "parent": "OBJ-02",
+            "name": "note.txt",
+            "object": "OBJ-03"
+          },
+          {
+            "parent": "OBJ-01",
+            "name": "data.bin",
+            "object": "OBJ-04"
+          },
+          {
+            "parent": "OBJ-02",
+            "name": "secret.txt",
+            "object": "OBJ-05"
+          },
+          {
+            "parent": "__VROOT__",
+            "name": "ctl",
+            "object": "OBJ-07"
+          },
+          {
+            "parent": "OBJ-07",
+            "name": "l1",
+            "object": "OBJ-08"
+          },
+          {
+            "parent": "OBJ-08",
+            "name": "l2",
+            "object": "OBJ-09"
+          },
+          {
+            "parent": "OBJ-09",
+            "name": "ctrl.txt",
+            "object": "OBJ-10"
+          }
+        ],
+        "authorizations": [
+          {
+            "id": "AUTH-DIR-SHARE",
+            "kind": "dir",
+            "root_object": "OBJ-01",
+            "root_path": [
+              "share"
+            ],
+            "operations": [
+              "read",
+              "write"
+            ],
+            "description": "目录根授权：提交时句柄对象的实时祖先链必须仍含 OBJ-01"
+          },
+          {
+            "id": "AUTH-DIR-CTL",
+            "kind": "dir",
+            "root_object": "OBJ-07",
+            "root_path": [
+              "ctl"
+            ],
+            "operations": [
+              "read",
+              "write"
+            ],
+            "description": "两层目录小对照根：ctl/l1/l2/ctrl.txt"
+          },
+          {
+            "id": "AUTH-OBJ-SECRET",
+            "kind": "object",
+            "target_object": "OBJ-05",
+            "target_gen": 1,
+            "operations": [
+              "read",
+              "write"
+            ],
+            "description": "固定对象授权：句柄必须绑定 OBJ-05@1，同名替换不转移"
+          }
+        ],
+        "events": [
+          {
+            "seq": 1,
+            "id": "E01",
+            "type": "rename",
+            "object": "OBJ-03",
+            "old_name": "note.txt",
+            "new_name": "note-v2.txt",
+            "summary": "同目录更名：/share/audit/note.txt → note-v2.txt（父子归属不变）"
+          },
+          {
+            "seq": 2,
+            "id": "E02",
+            "type": "move",
+            "object": "OBJ-04",
+            "from_parent": "OBJ-01",
+            "from_name": "data.bin",
+            "to_parent": "__VROOT__",
+            "to_name": "data.bin",
+            "summary": "跨父移动：/share/data.bin → /data.bin（旧句柄脱离 share 受准根）"
+          },
+          {
+            "seq": 3,
+            "id": "E03",
+            "type": "replace",
+            "parent": "OBJ-02",
+            "name": "secret.txt",
+            "old_object": "OBJ-05",
+            "new_object": "OBJ-06",
+            "summary": "同名替换：audit/secret.txt 条目由旧对象 OBJ-05 换绑为新对象 OBJ-06"
+          },
+          {
+            "seq": 4,
+            "id": "E04",
+            "type": "rename",
+            "object": "OBJ-06",
+            "old_name": "secret.txt",
+            "new_name": "secret-new.txt",
+            "summary": "同名替换后的新对象随即更名（位于 REQ-003/005 使用水位之后）"
+          },
+          {
+            "seq": 5,
+            "id": "E05",
+            "type": "rename",
+            "object": "OBJ-02",
+            "old_name": "audit",
+            "new_name": "audit-logs",
+            "summary": "目录更名：/share/audit → /share/audit-logs"
+          },
+          {
+            "seq": 6,
+            "id": "E06",
+            "type": "rename",
+            "object": "OBJ-08",
+            "old_name": "l1",
+            "new_name": "layer1",
+            "summary": "对照树第一层目录更名：ctl/l1 → ctl/layer1"
+          },
+          {
+            "seq": 7,
+            "id": "E07",
+            "type": "rename",
+            "object": "OBJ-09",
+            "old_name": "l2",
+            "new_name": "layer2",
+            "summary": "对照树第二层目录更名：l2 → layer2"
+          },
+          {
+            "seq": 8,
+            "id": "E08",
+            "type": "rename",
+            "object": "OBJ-10",
+            "old_name": "ctrl.txt",
+            "new_name": "ctrl-data.txt",
+            "summary": "对照树叶文件更名：ctrl.txt → ctrl-data.txt"
+          },
+          {
+            "seq": 9,
+            "id": "E09",
+            "type": "move",
+            "object": "OBJ-10",
+            "from_parent": "OBJ-09",
+            "from_name": "ctrl-data.txt",
+            "to_parent": "OBJ-08",
+            "to_name": "ctrl-data.txt",
+            "summary": "对照树跨层移动：ctrl-data.txt 从 layer2 上移到 layer1"
+          },
+          {
+            "seq": 10,
+            "id": "E10",
+            "type": "rename",
+            "object": "OBJ-01",
+            "old_name": "share",
+            "new_name": "share-root",
+            "summary": "受准根目录自身更名：share → share-root（对象 ID 不变）"
+          },
+          {
+            "seq": 11,
+            "id": "E11",
+            "type": "rename",
+            "object": "OBJ-07",
+            "old_name": "ctl",
+            "new_name": "ctl-root",
+            "summary": "对照受准根更名：ctl → ctl-root"
+          },
+          {
+            "seq": 12,
+            "id": "E12",
+            "type": "move",
+            "object": "OBJ-03",
+            "from_parent": "OBJ-02",
+            "from_name": "note-v2.txt",
+            "to_parent": "OBJ-01",
+            "to_name": "note-v2.txt",
+            "summary": "note-v2.txt 从 audit-logs 移到 share-root 根下（流末噪声事件）"
+          }
+        ],
+        "requests": [
+          {
+            "id": "REQ-001",
+            "title": "两层目录对照：长窗口历经更名与跨层移动，按 ID 绑定受准根",
+            "authorization_id": "AUTH-DIR-CTL",
+            "check_seq": 5,
+            "use_seq": 12,
+            "intent": "read",
+            "receipt": {
+              "receipt_id": "RC-001",
+              "pin": "handle",
+              "path": [
+                "ctl",
+                "l1",
+                "l2",
+                "ctrl.txt"
+              ],
+              "handle": {
+                "object_id": "OBJ-10",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-07",
+                "OBJ-08",
+                "OBJ-09",
+                "OBJ-10"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-10",
+                "gen": 1
+              },
+              "op": "read",
+              "capabilities": [
+                "read"
+              ]
+            }
+          },
+          {
+            "id": "REQ-002",
+            "title": "更名验收：检查后目标同目录更名，稳定句柄与祖先链不变",
+            "authorization_id": "AUTH-DIR-SHARE",
+            "check_seq": 0,
+            "use_seq": 1,
+            "intent": "read",
+            "receipt": {
+              "receipt_id": "RC-002",
+              "pin": "handle",
+              "path": [
+                "share",
+                "audit",
+                "note.txt"
+              ],
+              "handle": {
+                "object_id": "OBJ-03",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-01",
+                "OBJ-02",
+                "OBJ-03"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-03",
+                "gen": 1
+              },
+              "op": "read",
+              "capabilities": [
+                "read"
+              ]
+            }
+          },
+          {
+            "id": "REQ-003",
+            "title": "同名新对象验收（名字回执）：旧回执只钉名字，替换后提交新句柄",
+            "authorization_id": "AUTH-DIR-SHARE",
+            "check_seq": 2,
+            "use_seq": 3,
+            "intent": "read",
+            "receipt": {
+              "receipt_id": "RC-003",
+              "pin": "name",
+              "path": [
+                "share",
+                "audit",
+                "secret.txt"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-06",
+                "gen": 1
+              },
+              "op": "read",
+              "capabilities": [
+                "read"
+              ]
+            }
+          },
+          {
+            "id": "REQ-004",
+            "title": "旧句柄脱离受准根验收：文件被跨父移出 /share，仍提交旧句柄",
+            "authorization_id": "AUTH-DIR-SHARE",
+            "check_seq": 0,
+            "use_seq": 2,
+            "intent": "read",
+            "receipt": {
+              "receipt_id": "RC-004",
+              "pin": "handle",
+              "path": [
+                "share",
+                "data.bin"
+              ],
+              "handle": {
+                "object_id": "OBJ-04",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-01",
+                "OBJ-04"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-04",
+                "gen": 1
+              },
+              "op": "read",
+              "capabilities": [
+                "read"
+              ]
+            }
+          },
+          {
+            "id": "REQ-005",
+            "title": "同名新对象验收（固定对象授权）：句柄不转移，写能力齐备",
+            "authorization_id": "AUTH-OBJ-SECRET",
+            "check_seq": 2,
+            "use_seq": 3,
+            "intent": "write",
+            "receipt": {
+              "receipt_id": "RC-005",
+              "pin": "handle",
+              "path": [
+                "share",
+                "audit",
+                "secret.txt"
+              ],
+              "handle": {
+                "object_id": "OBJ-05",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-01",
+                "OBJ-02",
+                "OBJ-05"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-05",
+                "gen": 1
+              },
+              "op": "write",
+              "capabilities": [
+                "read",
+                "write"
+              ]
+            }
+          },
+          {
+            "id": "REQ-006",
+            "title": "写入能力核验：身份与祖先合法，句柄仅 read 能力",
+            "authorization_id": "AUTH-DIR-CTL",
+            "check_seq": 5,
+            "use_seq": 6,
+            "intent": "write",
+            "receipt": {
+              "receipt_id": "RC-006",
+              "pin": "handle",
+              "path": [
+                "ctl",
+                "l1",
+                "l2",
+                "ctrl.txt"
+              ],
+              "handle": {
+                "object_id": "OBJ-10",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-07",
+                "OBJ-08",
+                "OBJ-09",
+                "OBJ-10"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-10",
+                "gen": 1
+              },
+              "op": "write",
+              "capabilities": [
+                "read"
+              ]
+            }
+          }
+        ]
+      },
+      "replay_trace": [
+        {
+          "seq": 1,
+          "event_id": "E01",
+          "type": "rename",
+          "summary": "同目录更名：/share/audit/note.txt → note-v2.txt（父子归属不变）",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-03",
+              "parent": "OBJ-02",
+              "old_name": "note.txt",
+              "new_name": "note-v2.txt",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 2,
+          "event_id": "E02",
+          "type": "move",
+          "summary": "跨父移动：/share/data.bin → /data.bin（旧句柄脱离 share 受准根）",
+          "changes": [
+            {
+              "kind": "move_entry",
+              "object": "OBJ-04",
+              "from": {
+                "parent": "OBJ-01",
+                "name": "data.bin"
+              },
+              "to": {
+                "parent": "__VROOT__",
+                "name": "data.bin"
+              },
+              "association_changed": true
+            }
+          ]
+        },
+        {
+          "seq": 3,
+          "event_id": "E03",
+          "type": "replace",
+          "summary": "同名替换：audit/secret.txt 条目由旧对象 OBJ-05 换绑为新对象 OBJ-06",
+          "changes": [
+            {
+              "kind": "replace_entry",
+              "parent": "OBJ-02",
+              "name": "secret.txt",
+              "old_object": "OBJ-05",
+              "new_object": "OBJ-06",
+              "binding_before": "OBJ-05",
+              "binding_after": "OBJ-06",
+              "same_name": true,
+              "association_changed": true
+            }
+          ]
+        },
+        {
+          "seq": 4,
+          "event_id": "E04",
+          "type": "rename",
+          "summary": "同名替换后的新对象随即更名（位于 REQ-003/005 使用水位之后）",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-06",
+              "parent": "OBJ-02",
+              "old_name": "secret.txt",
+              "new_name": "secret-new.txt",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 5,
+          "event_id": "E05",
+          "type": "rename",
+          "summary": "目录更名：/share/audit → /share/audit-logs",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-02",
+              "parent": "OBJ-01",
+              "old_name": "audit",
+              "new_name": "audit-logs",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "event_id": "E06",
+          "type": "rename",
+          "summary": "对照树第一层目录更名：ctl/l1 → ctl/layer1",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-08",
+              "parent": "OBJ-07",
+              "old_name": "l1",
+              "new_name": "layer1",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 7,
+          "event_id": "E07",
+          "type": "rename",
+          "summary": "对照树第二层目录更名：l2 → layer2",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-09",
+              "parent": "OBJ-08",
+              "old_name": "l2",
+              "new_name": "layer2",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 8,
+          "event_id": "E08",
+          "type": "rename",
+          "summary": "对照树叶文件更名：ctrl.txt → ctrl-data.txt",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-10",
+              "parent": "OBJ-09",
+              "old_name": "ctrl.txt",
+              "new_name": "ctrl-data.txt",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 9,
+          "event_id": "E09",
+          "type": "move",
+          "summary": "对照树跨层移动：ctrl-data.txt 从 layer2 上移到 layer1",
+          "changes": [
+            {
+              "kind": "move_entry",
+              "object": "OBJ-10",
+              "from": {
+                "parent": "OBJ-09",
+                "name": "ctrl-data.txt"
+              },
+              "to": {
+                "parent": "OBJ-08",
+                "name": "ctrl-data.txt"
+              },
+              "association_changed": true
+            }
+          ]
+        },
+        {
+          "seq": 10,
+          "event_id": "E10",
+          "type": "rename",
+          "summary": "受准根目录自身更名：share → share-root（对象 ID 不变）",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-01",
+              "parent": "__VROOT__",
+              "old_name": "share",
+              "new_name": "share-root",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 11,
+          "event_id": "E11",
+          "type": "rename",
+          "summary": "对照受准根更名：ctl → ctl-root",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-07",
+              "parent": "__VROOT__",
+              "old_name": "ctl",
+              "new_name": "ctl-root",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 12,
+          "event_id": "E12",
+          "type": "move",
+          "summary": "note-v2.txt 从 audit-logs 移到 share-root 根下（流末噪声事件）",
+          "changes": [
+            {
+              "kind": "move_entry",
+              "object": "OBJ-03",
+              "from": {
+                "parent": "OBJ-02",
+                "name": "note-v2.txt"
+              },
+              "to": {
+                "parent": "OBJ-01",
+                "name": "note-v2.txt"
+              },
+              "association_changed": true
+            }
+          ]
+        }
+      ],
+      "evaluation": {
+        "request_id": "REQ-002",
+        "title": "更名验收：检查后目标同目录更名，稳定句柄与祖先链不变",
+        "decision": "ALLOW",
+        "authorization_id": "AUTH-DIR-SHARE",
+        "authorization_kind": "dir",
+        "intent": "read",
+        "check_seq": 0,
+        "use_seq": 1,
+        "receipt_pin": "handle",
+        "fixture_sha256": "79fe96d7b9f5da4a7f8b942af625592f75ad49d5b3f42f775858ac014ef93ace",
+        "check_view": {
+          "resolved": true,
+          "path": [
+            "share",
+            "audit",
+            "note.txt"
+          ],
+          "handle": {
+            "object_id": "OBJ-03",
+            "gen": 1
+          },
+          "chain_ids": [
+            "OBJ-01",
+            "OBJ-02",
+            "OBJ-03"
+          ],
+          "chain": [
+            {
+              "object_id": "OBJ-01",
+              "kind": "dir",
+              "gen": 1,
+              "name": "share",
+              "location": [
+                "__VROOT__",
+                "share"
+              ]
+            },
+            {
+              "object_id": "OBJ-02",
+              "kind": "dir",
+              "gen": 1,
+              "name": "audit",
+              "location": [
+                "OBJ-01",
+                "audit"
+              ]
+            },
+            {
+              "object_id": "OBJ-03",
+              "kind": "file",
+              "gen": 1,
+              "name": "note.txt",
+              "location": [
+                "OBJ-02",
+                "note.txt"
+              ]
+            }
+          ]
+        },
+        "use_view": {
+          "submitted_handle": {
+            "object_id": "OBJ-03",
+            "gen": 1
+          },
+          "submitted_capabilities": [
+            "read"
+          ],
+          "op": "read",
+          "submitted_chain_ids": [
+            "OBJ-01",
+            "OBJ-02",
+            "OBJ-03"
+          ],
+          "submitted_chain": [
+            {
+              "object_id": "OBJ-01",
+              "kind": "dir",
+              "gen": 1,
+              "name": "share",
+              "location": [
+                "__VROOT__",
+                "share"
+              ]
+            },
+            {
+              "object_id": "OBJ-02",
+              "kind": "dir",
+              "gen": 1,
+              "name": "audit",
+              "location": [
+                "OBJ-01",
+                "audit"
+              ]
+            },
+            {
+              "object_id": "OBJ-03",
+              "kind": "file",
+              "gen": 1,
+              "name": "note-v2.txt",
+              "location": [
+                "OBJ-02",
+                "note-v2.txt"
+              ]
+            }
+          ],
+          "object_detached": false,
+          "receipt_path_resolution": {
+            "resolved": false,
+            "path": [
+              "share",
+              "audit",
+              "note.txt"
+            ]
+          }
+        },
+        "window": {
+          "from_seq": 0,
+          "to_seq": 1,
+          "event_ids": [
+            "E01"
+          ],
+          "steps": [
+            {
+              "seq": 1,
+              "event_id": "E01",
+              "type": "rename",
+              "summary": "同目录更名：/share/audit/note.txt → note-v2.txt（父子归属不变）",
+              "labels": [
+                "name_changed"
+              ],
+              "touches_request_binding": true,
+              "changes": [
+                {
+                  "kind": "rename_entry",
+                  "object": "OBJ-03",
+                  "parent": "OBJ-02",
+                  "old_name": "note.txt",
+                  "new_name": "note-v2.txt",
+                  "association_changed": false
+                }
+              ],
+              "receipt_path_before": {
+                "resolved": true,
+                "path": [
+                  "share",
+                  "audit",
+                  "note.txt"
+                ],
+                "handle": {
+                  "object_id": "OBJ-03",
+                  "gen": 1
+                },
+                "chain_ids": [
+                  "OBJ-01",
+                  "OBJ-02",
+                  "OBJ-03"
+                ],
+                "chain": [
+                  {
+                    "object_id": "OBJ-01",
+                    "kind": "dir",
+                    "gen": 1,
+                    "name": "share",
+                    "location": [
+                      "__VROOT__",
+                      "share"
+                    ]
+                  },
+                  {
+                    "object_id": "OBJ-02",
+                    "kind": "dir",
+                    "gen": 1,
+                    "name": "audit",
+                    "location": [
+                      "OBJ-01",
+                      "audit"
+                    ]
+                  },
+                  {
+                    "object_id": "OBJ-03",
+                    "kind": "file",
+                    "gen": 1,
+                    "name": "note.txt",
+                    "location": [
+                      "OBJ-02",
+                      "note.txt"
+                    ]
+                  }
+                ]
+              },
+              "receipt_path_after": {
+                "resolved": false,
+                "path": [
+                  "share",
+                  "audit",
+                  "note.txt"
+                ]
+              },
+              "submitted_chain_after": [
+                {
+                  "object_id": "OBJ-01",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "share",
+                  "location": [
+                    "__VROOT__",
+                    "share"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-02",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "audit",
+                  "location": [
+                    "OBJ-01",
+                    "audit"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-03",
+                  "kind": "file",
+                  "gen": 1,
+                  "name": "note-v2.txt",
+                  "location": [
+                    "OBJ-02",
+                    "note-v2.txt"
+                  ]
+                }
+              ],
+              "submitted_detached_after": false,
+              "root_contained_after": true
+            }
+          ]
+        },
+        "findings": [
+          {
+            "code": "ROOT_CONTAINMENT_OK",
+            "severity": "info",
+            "message": "提交句柄实时祖先链包含受准根 OBJ-01（按对象 ID 核验，更名不影响）",
+            "causal_seq": null,
+            "event_id": null
+          },
+          {
+            "code": "HANDLE_CAPABILITY_OK",
+            "severity": "info",
+            "message": "提交句柄具备 read 能力（caps=['read']）",
+            "causal_seq": null,
+            "event_id": null
+          }
+        ],
+        "deny_codes": [],
+        "earliest_identity_change_event": null,
+        "observed_identity_events": [
+          {
+            "seq": 1,
+            "event_id": "E01",
+            "type": "rename",
+            "labels": [
+              "name_changed"
+            ],
+            "summary": "同目录更名：/share/audit/note.txt → note-v2.txt（父子归属不变）"
+          }
+        ],
+        "evidence_id": "EV-REQ-002"
+      },
+      "evidence_sha256": "577fa12b8fe42a43b7f947bc7cac0ae4eaaa3cc5ba3d6172368002cde4bd70dd"
+    },
+    {
+      "schema": "file-proxy-audit-evidence/v1",
+      "scenario": "file-proxy-check-use-toctou-synthetic-v1",
+      "fixture_sha256": "79fe96d7b9f5da4a7f8b942af625592f75ad49d5b3f42f775858ac014ef93ace",
+      "request_id": "REQ-003",
+      "authorization": {
+        "id": "AUTH-DIR-SHARE",
+        "kind": "dir",
+        "root_object": "OBJ-01",
+        "root_path": [
+          "share"
+        ],
+        "operations": [
+          "read",
+          "write"
+        ],
+        "description": "目录根授权：提交时句柄对象的实时祖先链必须仍含 OBJ-01"
+      },
+      "request": {
+        "id": "REQ-003",
+        "title": "同名新对象验收（名字回执）：旧回执只钉名字，替换后提交新句柄",
+        "authorization_id": "AUTH-DIR-SHARE",
+        "check_seq": 2,
+        "use_seq": 3,
+        "intent": "read",
+        "receipt": {
+          "receipt_id": "RC-003",
+          "pin": "name",
+          "path": [
+            "share",
+            "audit",
+            "secret.txt"
+          ]
+        },
+        "commit": {
+          "handle": {
+            "object_id": "OBJ-06",
+            "gen": 1
+          },
+          "op": "read",
+          "capabilities": [
+            "read"
+          ]
+        }
+      },
+      "fixture": {
+        "scenario": "file-proxy-check-use-toctou-synthetic-v1",
+        "description": "文件代理检查/使用时点核验合成场景：路径分量、父子关系变更事件、检查回执、稳定带代次句柄与访问意向均为纯内存数据。",
+        "limits": {
+          "objects": 10,
+          "events": 18,
+          "requests": 6
+        },
+        "vroot_note": "__VROOT__ 为合成文件系统虚拟锚点，不计入对象预算。",
+        "objects": [
+          {
+            "id": "OBJ-01",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "/share 受准目录根（AUTH-DIR-SHARE）"
+          },
+          {
+            "id": "OBJ-02",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "/share/audit 目录"
+          },
+          {
+            "id": "OBJ-03",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": null,
+            "role": "note.txt，更名验收对象（REQ-002）"
+          },
+          {
+            "id": "OBJ-04",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": null,
+            "role": "data.bin，跨父移出受准根对象（REQ-004）"
+          },
+          {
+            "id": "OBJ-05",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": null,
+            "role": "secret.txt 旧对象；固定对象授权目标（REQ-005）"
+          },
+          {
+            "id": "OBJ-06",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": 3,
+            "role": "E03 同名替换产生的新对象（REQ-003 提交的漂移句柄）"
+          },
+          {
+            "id": "OBJ-07",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "/ctl 两层目录对照受准根（AUTH-DIR-CTL）"
+          },
+          {
+            "id": "OBJ-08",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "对照树第一层子目录 l1"
+          },
+          {
+            "id": "OBJ-09",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "对照树第二层子目录 l2"
+          },
+          {
+            "id": "OBJ-10",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": null,
+            "role": "ctrl.txt 对照树叶文件（REQ-001/REQ-006）"
+          }
+        ],
+        "initial_entries": [
+          {
+            "parent": "__VROOT__",
+            "name": "share",
+            "object": "OBJ-01"
+          },
+          {
+            "parent": "OBJ-01",
+            "name": "audit",
+            "object": "OBJ-02"
+          },
+          {
+            "parent": "OBJ-02",
+            "name": "note.txt",
+            "object": "OBJ-03"
+          },
+          {
+            "parent": "OBJ-01",
+            "name": "data.bin",
+            "object": "OBJ-04"
+          },
+          {
+            "parent": "OBJ-02",
+            "name": "secret.txt",
+            "object": "OBJ-05"
+          },
+          {
+            "parent": "__VROOT__",
+            "name": "ctl",
+            "object": "OBJ-07"
+          },
+          {
+            "parent": "OBJ-07",
+            "name": "l1",
+            "object": "OBJ-08"
+          },
+          {
+            "parent": "OBJ-08",
+            "name": "l2",
+            "object": "OBJ-09"
+          },
+          {
+            "parent": "OBJ-09",
+            "name": "ctrl.txt",
+            "object": "OBJ-10"
+          }
+        ],
+        "authorizations": [
+          {
+            "id": "AUTH-DIR-SHARE",
+            "kind": "dir",
+            "root_object": "OBJ-01",
+            "root_path": [
+              "share"
+            ],
+            "operations": [
+              "read",
+              "write"
+            ],
+            "description": "目录根授权：提交时句柄对象的实时祖先链必须仍含 OBJ-01"
+          },
+          {
+            "id": "AUTH-DIR-CTL",
+            "kind": "dir",
+            "root_object": "OBJ-07",
+            "root_path": [
+              "ctl"
+            ],
+            "operations": [
+              "read",
+              "write"
+            ],
+            "description": "两层目录小对照根：ctl/l1/l2/ctrl.txt"
+          },
+          {
+            "id": "AUTH-OBJ-SECRET",
+            "kind": "object",
+            "target_object": "OBJ-05",
+            "target_gen": 1,
+            "operations": [
+              "read",
+              "write"
+            ],
+            "description": "固定对象授权：句柄必须绑定 OBJ-05@1，同名替换不转移"
+          }
+        ],
+        "events": [
+          {
+            "seq": 1,
+            "id": "E01",
+            "type": "rename",
+            "object": "OBJ-03",
+            "old_name": "note.txt",
+            "new_name": "note-v2.txt",
+            "summary": "同目录更名：/share/audit/note.txt → note-v2.txt（父子归属不变）"
+          },
+          {
+            "seq": 2,
+            "id": "E02",
+            "type": "move",
+            "object": "OBJ-04",
+            "from_parent": "OBJ-01",
+            "from_name": "data.bin",
+            "to_parent": "__VROOT__",
+            "to_name": "data.bin",
+            "summary": "跨父移动：/share/data.bin → /data.bin（旧句柄脱离 share 受准根）"
+          },
+          {
+            "seq": 3,
+            "id": "E03",
+            "type": "replace",
+            "parent": "OBJ-02",
+            "name": "secret.txt",
+            "old_object": "OBJ-05",
+            "new_object": "OBJ-06",
+            "summary": "同名替换：audit/secret.txt 条目由旧对象 OBJ-05 换绑为新对象 OBJ-06"
+          },
+          {
+            "seq": 4,
+            "id": "E04",
+            "type": "rename",
+            "object": "OBJ-06",
+            "old_name": "secret.txt",
+            "new_name": "secret-new.txt",
+            "summary": "同名替换后的新对象随即更名（位于 REQ-003/005 使用水位之后）"
+          },
+          {
+            "seq": 5,
+            "id": "E05",
+            "type": "rename",
+            "object": "OBJ-02",
+            "old_name": "audit",
+            "new_name": "audit-logs",
+            "summary": "目录更名：/share/audit → /share/audit-logs"
+          },
+          {
+            "seq": 6,
+            "id": "E06",
+            "type": "rename",
+            "object": "OBJ-08",
+            "old_name": "l1",
+            "new_name": "layer1",
+            "summary": "对照树第一层目录更名：ctl/l1 → ctl/layer1"
+          },
+          {
+            "seq": 7,
+            "id": "E07",
+            "type": "rename",
+            "object": "OBJ-09",
+            "old_name": "l2",
+            "new_name": "layer2",
+            "summary": "对照树第二层目录更名：l2 → layer2"
+          },
+          {
+            "seq": 8,
+            "id": "E08",
+            "type": "rename",
+            "object": "OBJ-10",
+            "old_name": "ctrl.txt",
+            "new_name": "ctrl-data.txt",
+            "summary": "对照树叶文件更名：ctrl.txt → ctrl-data.txt"
+          },
+          {
+            "seq": 9,
+            "id": "E09",
+            "type": "move",
+            "object": "OBJ-10",
+            "from_parent": "OBJ-09",
+            "from_name": "ctrl-data.txt",
+            "to_parent": "OBJ-08",
+            "to_name": "ctrl-data.txt",
+            "summary": "对照树跨层移动：ctrl-data.txt 从 layer2 上移到 layer1"
+          },
+          {
+            "seq": 10,
+            "id": "E10",
+            "type": "rename",
+            "object": "OBJ-01",
+            "old_name": "share",
+            "new_name": "share-root",
+            "summary": "受准根目录自身更名：share → share-root（对象 ID 不变）"
+          },
+          {
+            "seq": 11,
+            "id": "E11",
+            "type": "rename",
+            "object": "OBJ-07",
+            "old_name": "ctl",
+            "new_name": "ctl-root",
+            "summary": "对照受准根更名：ctl → ctl-root"
+          },
+          {
+            "seq": 12,
+            "id": "E12",
+            "type": "move",
+            "object": "OBJ-03",
+            "from_parent": "OBJ-02",
+            "from_name": "note-v2.txt",
+            "to_parent": "OBJ-01",
+            "to_name": "note-v2.txt",
+            "summary": "note-v2.txt 从 audit-logs 移到 share-root 根下（流末噪声事件）"
+          }
+        ],
+        "requests": [
+          {
+            "id": "REQ-001",
+            "title": "两层目录对照：长窗口历经更名与跨层移动，按 ID 绑定受准根",
+            "authorization_id": "AUTH-DIR-CTL",
+            "check_seq": 5,
+            "use_seq": 12,
+            "intent": "read",
+            "receipt": {
+              "receipt_id": "RC-001",
+              "pin": "handle",
+              "path": [
+                "ctl",
+                "l1",
+                "l2",
+                "ctrl.txt"
+              ],
+              "handle": {
+                "object_id": "OBJ-10",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-07",
+                "OBJ-08",
+                "OBJ-09",
+                "OBJ-10"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-10",
+                "gen": 1
+              },
+              "op": "read",
+              "capabilities": [
+                "read"
+              ]
+            }
+          },
+          {
+            "id": "REQ-002",
+            "title": "更名验收：检查后目标同目录更名，稳定句柄与祖先链不变",
+            "authorization_id": "AUTH-DIR-SHARE",
+            "check_seq": 0,
+            "use_seq": 1,
+            "intent": "read",
+            "receipt": {
+              "receipt_id": "RC-002",
+              "pin": "handle",
+              "path": [
+                "share",
+                "audit",
+                "note.txt"
+              ],
+              "handle": {
+                "object_id": "OBJ-03",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-01",
+                "OBJ-02",
+                "OBJ-03"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-03",
+                "gen": 1
+              },
+              "op": "read",
+              "capabilities": [
+                "read"
+              ]
+            }
+          },
+          {
+            "id": "REQ-003",
+            "title": "同名新对象验收（名字回执）：旧回执只钉名字，替换后提交新句柄",
+            "authorization_id": "AUTH-DIR-SHARE",
+            "check_seq": 2,
+            "use_seq": 3,
+            "intent": "read",
+            "receipt": {
+              "receipt_id": "RC-003",
+              "pin": "name",
+              "path": [
+                "share",
+                "audit",
+                "secret.txt"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-06",
+                "gen": 1
+              },
+              "op": "read",
+              "capabilities": [
+                "read"
+              ]
+            }
+          },
+          {
+            "id": "REQ-004",
+            "title": "旧句柄脱离受准根验收：文件被跨父移出 /share，仍提交旧句柄",
+            "authorization_id": "AUTH-DIR-SHARE",
+            "check_seq": 0,
+            "use_seq": 2,
+            "intent": "read",
+            "receipt": {
+              "receipt_id": "RC-004",
+              "pin": "handle",
+              "path": [
+                "share",
+                "data.bin"
+              ],
+              "handle": {
+                "object_id": "OBJ-04",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-01",
+                "OBJ-04"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-04",
+                "gen": 1
+              },
+              "op": "read",
+              "capabilities": [
+                "read"
+              ]
+            }
+          },
+          {
+            "id": "REQ-005",
+            "title": "同名新对象验收（固定对象授权）：句柄不转移，写能力齐备",
+            "authorization_id": "AUTH-OBJ-SECRET",
+            "check_seq": 2,
+            "use_seq": 3,
+            "intent": "write",
+            "receipt": {
+              "receipt_id": "RC-005",
+              "pin": "handle",
+              "path": [
+                "share",
+                "audit",
+                "secret.txt"
+              ],
+              "handle": {
+                "object_id": "OBJ-05",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-01",
+                "OBJ-02",
+                "OBJ-05"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-05",
+                "gen": 1
+              },
+              "op": "write",
+              "capabilities": [
+                "read",
+                "write"
+              ]
+            }
+          },
+          {
+            "id": "REQ-006",
+            "title": "写入能力核验：身份与祖先合法，句柄仅 read 能力",
+            "authorization_id": "AUTH-DIR-CTL",
+            "check_seq": 5,
+            "use_seq": 6,
+            "intent": "write",
+            "receipt": {
+              "receipt_id": "RC-006",
+              "pin": "handle",
+              "path": [
+                "ctl",
+                "l1",
+                "l2",
+                "ctrl.txt"
+              ],
+              "handle": {
+                "object_id": "OBJ-10",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-07",
+                "OBJ-08",
+                "OBJ-09",
+                "OBJ-10"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-10",
+                "gen": 1
+              },
+              "op": "write",
+              "capabilities": [
+                "read"
+              ]
+            }
+          }
+        ]
+      },
+      "replay_trace": [
+        {
+          "seq": 1,
+          "event_id": "E01",
+          "type": "rename",
+          "summary": "同目录更名：/share/audit/note.txt → note-v2.txt（父子归属不变）",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-03",
+              "parent": "OBJ-02",
+              "old_name": "note.txt",
+              "new_name": "note-v2.txt",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 2,
+          "event_id": "E02",
+          "type": "move",
+          "summary": "跨父移动：/share/data.bin → /data.bin（旧句柄脱离 share 受准根）",
+          "changes": [
+            {
+              "kind": "move_entry",
+              "object": "OBJ-04",
+              "from": {
+                "parent": "OBJ-01",
+                "name": "data.bin"
+              },
+              "to": {
+                "parent": "__VROOT__",
+                "name": "data.bin"
+              },
+              "association_changed": true
+            }
+          ]
+        },
+        {
+          "seq": 3,
+          "event_id": "E03",
+          "type": "replace",
+          "summary": "同名替换：audit/secret.txt 条目由旧对象 OBJ-05 换绑为新对象 OBJ-06",
+          "changes": [
+            {
+              "kind": "replace_entry",
+              "parent": "OBJ-02",
+              "name": "secret.txt",
+              "old_object": "OBJ-05",
+              "new_object": "OBJ-06",
+              "binding_before": "OBJ-05",
+              "binding_after": "OBJ-06",
+              "same_name": true,
+              "association_changed": true
+            }
+          ]
+        },
+        {
+          "seq": 4,
+          "event_id": "E04",
+          "type": "rename",
+          "summary": "同名替换后的新对象随即更名（位于 REQ-003/005 使用水位之后）",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-06",
+              "parent": "OBJ-02",
+              "old_name": "secret.txt",
+              "new_name": "secret-new.txt",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 5,
+          "event_id": "E05",
+          "type": "rename",
+          "summary": "目录更名：/share/audit → /share/audit-logs",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-02",
+              "parent": "OBJ-01",
+              "old_name": "audit",
+              "new_name": "audit-logs",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "event_id": "E06",
+          "type": "rename",
+          "summary": "对照树第一层目录更名：ctl/l1 → ctl/layer1",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-08",
+              "parent": "OBJ-07",
+              "old_name": "l1",
+              "new_name": "layer1",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 7,
+          "event_id": "E07",
+          "type": "rename",
+          "summary": "对照树第二层目录更名：l2 → layer2",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-09",
+              "parent": "OBJ-08",
+              "old_name": "l2",
+              "new_name": "layer2",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 8,
+          "event_id": "E08",
+          "type": "rename",
+          "summary": "对照树叶文件更名：ctrl.txt → ctrl-data.txt",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-10",
+              "parent": "OBJ-09",
+              "old_name": "ctrl.txt",
+              "new_name": "ctrl-data.txt",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 9,
+          "event_id": "E09",
+          "type": "move",
+          "summary": "对照树跨层移动：ctrl-data.txt 从 layer2 上移到 layer1",
+          "changes": [
+            {
+              "kind": "move_entry",
+              "object": "OBJ-10",
+              "from": {
+                "parent": "OBJ-09",
+                "name": "ctrl-data.txt"
+              },
+              "to": {
+                "parent": "OBJ-08",
+                "name": "ctrl-data.txt"
+              },
+              "association_changed": true
+            }
+          ]
+        },
+        {
+          "seq": 10,
+          "event_id": "E10",
+          "type": "rename",
+          "summary": "受准根目录自身更名：share → share-root（对象 ID 不变）",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-01",
+              "parent": "__VROOT__",
+              "old_name": "share",
+              "new_name": "share-root",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 11,
+          "event_id": "E11",
+          "type": "rename",
+          "summary": "对照受准根更名：ctl → ctl-root",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-07",
+              "parent": "__VROOT__",
+              "old_name": "ctl",
+              "new_name": "ctl-root",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 12,
+          "event_id": "E12",
+          "type": "move",
+          "summary": "note-v2.txt 从 audit-logs 移到 share-root 根下（流末噪声事件）",
+          "changes": [
+            {
+              "kind": "move_entry",
+              "object": "OBJ-03",
+              "from": {
+                "parent": "OBJ-02",
+                "name": "note-v2.txt"
+              },
+              "to": {
+                "parent": "OBJ-01",
+                "name": "note-v2.txt"
+              },
+              "association_changed": true
+            }
+          ]
+        }
+      ],
+      "evaluation": {
+        "request_id": "REQ-003",
+        "title": "同名新对象验收（名字回执）：旧回执只钉名字，替换后提交新句柄",
+        "decision": "DENY",
+        "authorization_id": "AUTH-DIR-SHARE",
+        "authorization_kind": "dir",
+        "intent": "read",
+        "check_seq": 2,
+        "use_seq": 3,
+        "receipt_pin": "name",
+        "fixture_sha256": "79fe96d7b9f5da4a7f8b942af625592f75ad49d5b3f42f775858ac014ef93ace",
+        "check_view": {
+          "resolved": true,
+          "path": [
+            "share",
+            "audit",
+            "secret.txt"
+          ],
+          "handle": {
+            "object_id": "OBJ-05",
+            "gen": 1
+          },
+          "chain_ids": [
+            "OBJ-01",
+            "OBJ-02",
+            "OBJ-05"
+          ],
+          "chain": [
+            {
+              "object_id": "OBJ-01",
+              "kind": "dir",
+              "gen": 1,
+              "name": "share",
+              "location": [
+                "__VROOT__",
+                "share"
+              ]
+            },
+            {
+              "object_id": "OBJ-02",
+              "kind": "dir",
+              "gen": 1,
+              "name": "audit",
+              "location": [
+                "OBJ-01",
+                "audit"
+              ]
+            },
+            {
+              "object_id": "OBJ-05",
+              "kind": "file",
+              "gen": 1,
+              "name": "secret.txt",
+              "location": [
+                "OBJ-02",
+                "secret.txt"
+              ]
+            }
+          ]
+        },
+        "use_view": {
+          "submitted_handle": {
+            "object_id": "OBJ-06",
+            "gen": 1
+          },
+          "submitted_capabilities": [
+            "read"
+          ],
+          "op": "read",
+          "submitted_chain_ids": [
+            "OBJ-01",
+            "OBJ-02",
+            "OBJ-06"
+          ],
+          "submitted_chain": [
+            {
+              "object_id": "OBJ-01",
+              "kind": "dir",
+              "gen": 1,
+              "name": "share",
+              "location": [
+                "__VROOT__",
+                "share"
+              ]
+            },
+            {
+              "object_id": "OBJ-02",
+              "kind": "dir",
+              "gen": 1,
+              "name": "audit",
+              "location": [
+                "OBJ-01",
+                "audit"
+              ]
+            },
+            {
+              "object_id": "OBJ-06",
+              "kind": "file",
+              "gen": 1,
+              "name": "secret.txt",
+              "location": [
+                "OBJ-02",
+                "secret.txt"
+              ]
+            }
+          ],
+          "object_detached": false,
+          "receipt_path_resolution": {
+            "resolved": true,
+            "path": [
+              "share",
+              "audit",
+              "secret.txt"
+            ],
+            "handle": {
+              "object_id": "OBJ-06",
+              "gen": 1
+            },
+            "chain_ids": [
+              "OBJ-01",
+              "OBJ-02",
+              "OBJ-06"
+            ],
+            "chain": [
+              {
+                "object_id": "OBJ-01",
+                "kind": "dir",
+                "gen": 1,
+                "name": "share",
+                "location": [
+                  "__VROOT__",
+                  "share"
+                ]
+              },
+              {
+                "object_id": "OBJ-02",
+                "kind": "dir",
+                "gen": 1,
+                "name": "audit",
+                "location": [
+                  "OBJ-01",
+                  "audit"
+                ]
+              },
+              {
+                "object_id": "OBJ-06",
+                "kind": "file",
+                "gen": 1,
+                "name": "secret.txt",
+                "location": [
+                  "OBJ-02",
+                  "secret.txt"
+                ]
+              }
+            ]
+          }
+        },
+        "window": {
+          "from_seq": 2,
+          "to_seq": 3,
+          "event_ids": [
+            "E03"
+          ],
+          "steps": [
+            {
+              "seq": 3,
+              "event_id": "E03",
+              "type": "replace",
+              "summary": "同名替换：audit/secret.txt 条目由旧对象 OBJ-05 换绑为新对象 OBJ-06",
+              "labels": [
+                "binding_replaced",
+                "same_name",
+                "association_changed"
+              ],
+              "touches_request_binding": true,
+              "changes": [
+                {
+                  "kind": "replace_entry",
+                  "parent": "OBJ-02",
+                  "name": "secret.txt",
+                  "old_object": "OBJ-05",
+                  "new_object": "OBJ-06",
+                  "binding_before": "OBJ-05",
+                  "binding_after": "OBJ-06",
+                  "same_name": true,
+                  "association_changed": true
+                }
+              ],
+              "receipt_path_before": {
+                "resolved": true,
+                "path": [
+                  "share",
+                  "audit",
+                  "secret.txt"
+                ],
+                "handle": {
+                  "object_id": "OBJ-05",
+                  "gen": 1
+                },
+                "chain_ids": [
+                  "OBJ-01",
+                  "OBJ-02",
+                  "OBJ-05"
+                ],
+                "chain": [
+                  {
+                    "object_id": "OBJ-01",
+                    "kind": "dir",
+                    "gen": 1,
+                    "name": "share",
+                    "location": [
+                      "__VROOT__",
+                      "share"
+                    ]
+                  },
+                  {
+                    "object_id": "OBJ-02",
+                    "kind": "dir",
+                    "gen": 1,
+                    "name": "audit",
+                    "location": [
+                      "OBJ-01",
+                      "audit"
+                    ]
+                  },
+                  {
+                    "object_id": "OBJ-05",
+                    "kind": "file",
+                    "gen": 1,
+                    "name": "secret.txt",
+                    "location": [
+                      "OBJ-02",
+                      "secret.txt"
+                    ]
+                  }
+                ]
+              },
+              "receipt_path_after": {
+                "resolved": true,
+                "path": [
+                  "share",
+                  "audit",
+                  "secret.txt"
+                ],
+                "handle": {
+                  "object_id": "OBJ-06",
+                  "gen": 1
+                },
+                "chain_ids": [
+                  "OBJ-01",
+                  "OBJ-02",
+                  "OBJ-06"
+                ],
+                "chain": [
+                  {
+                    "object_id": "OBJ-01",
+                    "kind": "dir",
+                    "gen": 1,
+                    "name": "share",
+                    "location": [
+                      "__VROOT__",
+                      "share"
+                    ]
+                  },
+                  {
+                    "object_id": "OBJ-02",
+                    "kind": "dir",
+                    "gen": 1,
+                    "name": "audit",
+                    "location": [
+                      "OBJ-01",
+                      "audit"
+                    ]
+                  },
+                  {
+                    "object_id": "OBJ-06",
+                    "kind": "file",
+                    "gen": 1,
+                    "name": "secret.txt",
+                    "location": [
+                      "OBJ-02",
+                      "secret.txt"
+                    ]
+                  }
+                ]
+              },
+              "submitted_chain_after": [
+                {
+                  "object_id": "OBJ-01",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "share",
+                  "location": [
+                    "__VROOT__",
+                    "share"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-02",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "audit",
+                  "location": [
+                    "OBJ-01",
+                    "audit"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-06",
+                  "kind": "file",
+                  "gen": 1,
+                  "name": "secret.txt",
+                  "location": [
+                    "OBJ-02",
+                    "secret.txt"
+                  ]
+                }
+              ],
+              "submitted_detached_after": false,
+              "root_contained_after": true
+            }
+          ]
+        },
+        "findings": [
+          {
+            "code": "NAME_ONLY_RECEIPT_STALE_RECHECK",
+            "severity": "deny",
+            "message": "回执仅固定名字 share/audit/secret.txt，窗口内 E03 改变了该路径的父子关联/对象绑定；旧回执失效，必须重新检查，不得凭同名通过；重放显示检查时名字绑定 {'object_id': 'OBJ-05', 'gen': 1}，提交句柄为 {'object_id': 'OBJ-06', 'gen': 1}（同名替换后的对象）",
+            "causal_seq": 3,
+            "event_id": "E03"
+          },
+          {
+            "code": "ROOT_CONTAINMENT_OK",
+            "severity": "info",
+            "message": "提交句柄实时祖先链包含受准根 OBJ-01（按对象 ID 核验，更名不影响）",
+            "causal_seq": null,
+            "event_id": null
+          },
+          {
+            "code": "HANDLE_CAPABILITY_OK",
+            "severity": "info",
+            "message": "提交句柄具备 read 能力（caps=['read']）",
+            "causal_seq": null,
+            "event_id": null
+          }
+        ],
+        "deny_codes": [
+          "NAME_ONLY_RECEIPT_STALE_RECHECK"
+        ],
+        "earliest_identity_change_event": {
+          "seq": 3,
+          "event_id": "E03",
+          "type": "replace",
+          "summary": "同名替换：audit/secret.txt 条目由旧对象 OBJ-05 换绑为新对象 OBJ-06"
+        },
+        "observed_identity_events": [
+          {
+            "seq": 3,
+            "event_id": "E03",
+            "type": "replace",
+            "labels": [
+              "binding_replaced",
+              "same_name",
+              "association_changed"
+            ],
+            "summary": "同名替换：audit/secret.txt 条目由旧对象 OBJ-05 换绑为新对象 OBJ-06"
+          }
+        ],
+        "evidence_id": "EV-REQ-003"
+      },
+      "evidence_sha256": "d70d9059027da94a2aee0f3e2bf0ad87ddc2d5dc84510d3e32d810fd0b67402e"
+    },
+    {
+      "schema": "file-proxy-audit-evidence/v1",
+      "scenario": "file-proxy-check-use-toctou-synthetic-v1",
+      "fixture_sha256": "79fe96d7b9f5da4a7f8b942af625592f75ad49d5b3f42f775858ac014ef93ace",
+      "request_id": "REQ-004",
+      "authorization": {
+        "id": "AUTH-DIR-SHARE",
+        "kind": "dir",
+        "root_object": "OBJ-01",
+        "root_path": [
+          "share"
+        ],
+        "operations": [
+          "read",
+          "write"
+        ],
+        "description": "目录根授权：提交时句柄对象的实时祖先链必须仍含 OBJ-01"
+      },
+      "request": {
+        "id": "REQ-004",
+        "title": "旧句柄脱离受准根验收：文件被跨父移出 /share，仍提交旧句柄",
+        "authorization_id": "AUTH-DIR-SHARE",
+        "check_seq": 0,
+        "use_seq": 2,
+        "intent": "read",
+        "receipt": {
+          "receipt_id": "RC-004",
+          "pin": "handle",
+          "path": [
+            "share",
+            "data.bin"
+          ],
+          "handle": {
+            "object_id": "OBJ-04",
+            "gen": 1
+          },
+          "ancestor_chain": [
+            "OBJ-01",
+            "OBJ-04"
+          ]
+        },
+        "commit": {
+          "handle": {
+            "object_id": "OBJ-04",
+            "gen": 1
+          },
+          "op": "read",
+          "capabilities": [
+            "read"
+          ]
+        }
+      },
+      "fixture": {
+        "scenario": "file-proxy-check-use-toctou-synthetic-v1",
+        "description": "文件代理检查/使用时点核验合成场景：路径分量、父子关系变更事件、检查回执、稳定带代次句柄与访问意向均为纯内存数据。",
+        "limits": {
+          "objects": 10,
+          "events": 18,
+          "requests": 6
+        },
+        "vroot_note": "__VROOT__ 为合成文件系统虚拟锚点，不计入对象预算。",
+        "objects": [
+          {
+            "id": "OBJ-01",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "/share 受准目录根（AUTH-DIR-SHARE）"
+          },
+          {
+            "id": "OBJ-02",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "/share/audit 目录"
+          },
+          {
+            "id": "OBJ-03",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": null,
+            "role": "note.txt，更名验收对象（REQ-002）"
+          },
+          {
+            "id": "OBJ-04",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": null,
+            "role": "data.bin，跨父移出受准根对象（REQ-004）"
+          },
+          {
+            "id": "OBJ-05",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": null,
+            "role": "secret.txt 旧对象；固定对象授权目标（REQ-005）"
+          },
+          {
+            "id": "OBJ-06",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": 3,
+            "role": "E03 同名替换产生的新对象（REQ-003 提交的漂移句柄）"
+          },
+          {
+            "id": "OBJ-07",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "/ctl 两层目录对照受准根（AUTH-DIR-CTL）"
+          },
+          {
+            "id": "OBJ-08",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "对照树第一层子目录 l1"
+          },
+          {
+            "id": "OBJ-09",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "对照树第二层子目录 l2"
+          },
+          {
+            "id": "OBJ-10",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": null,
+            "role": "ctrl.txt 对照树叶文件（REQ-001/REQ-006）"
+          }
+        ],
+        "initial_entries": [
+          {
+            "parent": "__VROOT__",
+            "name": "share",
+            "object": "OBJ-01"
+          },
+          {
+            "parent": "OBJ-01",
+            "name": "audit",
+            "object": "OBJ-02"
+          },
+          {
+            "parent": "OBJ-02",
+            "name": "note.txt",
+            "object": "OBJ-03"
+          },
+          {
+            "parent": "OBJ-01",
+            "name": "data.bin",
+            "object": "OBJ-04"
+          },
+          {
+            "parent": "OBJ-02",
+            "name": "secret.txt",
+            "object": "OBJ-05"
+          },
+          {
+            "parent": "__VROOT__",
+            "name": "ctl",
+            "object": "OBJ-07"
+          },
+          {
+            "parent": "OBJ-07",
+            "name": "l1",
+            "object": "OBJ-08"
+          },
+          {
+            "parent": "OBJ-08",
+            "name": "l2",
+            "object": "OBJ-09"
+          },
+          {
+            "parent": "OBJ-09",
+            "name": "ctrl.txt",
+            "object": "OBJ-10"
+          }
+        ],
+        "authorizations": [
+          {
+            "id": "AUTH-DIR-SHARE",
+            "kind": "dir",
+            "root_object": "OBJ-01",
+            "root_path": [
+              "share"
+            ],
+            "operations": [
+              "read",
+              "write"
+            ],
+            "description": "目录根授权：提交时句柄对象的实时祖先链必须仍含 OBJ-01"
+          },
+          {
+            "id": "AUTH-DIR-CTL",
+            "kind": "dir",
+            "root_object": "OBJ-07",
+            "root_path": [
+              "ctl"
+            ],
+            "operations": [
+              "read",
+              "write"
+            ],
+            "description": "两层目录小对照根：ctl/l1/l2/ctrl.txt"
+          },
+          {
+            "id": "AUTH-OBJ-SECRET",
+            "kind": "object",
+            "target_object": "OBJ-05",
+            "target_gen": 1,
+            "operations": [
+              "read",
+              "write"
+            ],
+            "description": "固定对象授权：句柄必须绑定 OBJ-05@1，同名替换不转移"
+          }
+        ],
+        "events": [
+          {
+            "seq": 1,
+            "id": "E01",
+            "type": "rename",
+            "object": "OBJ-03",
+            "old_name": "note.txt",
+            "new_name": "note-v2.txt",
+            "summary": "同目录更名：/share/audit/note.txt → note-v2.txt（父子归属不变）"
+          },
+          {
+            "seq": 2,
+            "id": "E02",
+            "type": "move",
+            "object": "OBJ-04",
+            "from_parent": "OBJ-01",
+            "from_name": "data.bin",
+            "to_parent": "__VROOT__",
+            "to_name": "data.bin",
+            "summary": "跨父移动：/share/data.bin → /data.bin（旧句柄脱离 share 受准根）"
+          },
+          {
+            "seq": 3,
+            "id": "E03",
+            "type": "replace",
+            "parent": "OBJ-02",
+            "name": "secret.txt",
+            "old_object": "OBJ-05",
+            "new_object": "OBJ-06",
+            "summary": "同名替换：audit/secret.txt 条目由旧对象 OBJ-05 换绑为新对象 OBJ-06"
+          },
+          {
+            "seq": 4,
+            "id": "E04",
+            "type": "rename",
+            "object": "OBJ-06",
+            "old_name": "secret.txt",
+            "new_name": "secret-new.txt",
+            "summary": "同名替换后的新对象随即更名（位于 REQ-003/005 使用水位之后）"
+          },
+          {
+            "seq": 5,
+            "id": "E05",
+            "type": "rename",
+            "object": "OBJ-02",
+            "old_name": "audit",
+            "new_name": "audit-logs",
+            "summary": "目录更名：/share/audit → /share/audit-logs"
+          },
+          {
+            "seq": 6,
+            "id": "E06",
+            "type": "rename",
+            "object": "OBJ-08",
+            "old_name": "l1",
+            "new_name": "layer1",
+            "summary": "对照树第一层目录更名：ctl/l1 → ctl/layer1"
+          },
+          {
+            "seq": 7,
+            "id": "E07",
+            "type": "rename",
+            "object": "OBJ-09",
+            "old_name": "l2",
+            "new_name": "layer2",
+            "summary": "对照树第二层目录更名：l2 → layer2"
+          },
+          {
+            "seq": 8,
+            "id": "E08",
+            "type": "rename",
+            "object": "OBJ-10",
+            "old_name": "ctrl.txt",
+            "new_name": "ctrl-data.txt",
+            "summary": "对照树叶文件更名：ctrl.txt → ctrl-data.txt"
+          },
+          {
+            "seq": 9,
+            "id": "E09",
+            "type": "move",
+            "object": "OBJ-10",
+            "from_parent": "OBJ-09",
+            "from_name": "ctrl-data.txt",
+            "to_parent": "OBJ-08",
+            "to_name": "ctrl-data.txt",
+            "summary": "对照树跨层移动：ctrl-data.txt 从 layer2 上移到 layer1"
+          },
+          {
+            "seq": 10,
+            "id": "E10",
+            "type": "rename",
+            "object": "OBJ-01",
+            "old_name": "share",
+            "new_name": "share-root",
+            "summary": "受准根目录自身更名：share → share-root（对象 ID 不变）"
+          },
+          {
+            "seq": 11,
+            "id": "E11",
+            "type": "rename",
+            "object": "OBJ-07",
+            "old_name": "ctl",
+            "new_name": "ctl-root",
+            "summary": "对照受准根更名：ctl → ctl-root"
+          },
+          {
+            "seq": 12,
+            "id": "E12",
+            "type": "move",
+            "object": "OBJ-03",
+            "from_parent": "OBJ-02",
+            "from_name": "note-v2.txt",
+            "to_parent": "OBJ-01",
+            "to_name": "note-v2.txt",
+            "summary": "note-v2.txt 从 audit-logs 移到 share-root 根下（流末噪声事件）"
+          }
+        ],
+        "requests": [
+          {
+            "id": "REQ-001",
+            "title": "两层目录对照：长窗口历经更名与跨层移动，按 ID 绑定受准根",
+            "authorization_id": "AUTH-DIR-CTL",
+            "check_seq": 5,
+            "use_seq": 12,
+            "intent": "read",
+            "receipt": {
+              "receipt_id": "RC-001",
+              "pin": "handle",
+              "path": [
+                "ctl",
+                "l1",
+                "l2",
+                "ctrl.txt"
+              ],
+              "handle": {
+                "object_id": "OBJ-10",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-07",
+                "OBJ-08",
+                "OBJ-09",
+                "OBJ-10"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-10",
+                "gen": 1
+              },
+              "op": "read",
+              "capabilities": [
+                "read"
+              ]
+            }
+          },
+          {
+            "id": "REQ-002",
+            "title": "更名验收：检查后目标同目录更名，稳定句柄与祖先链不变",
+            "authorization_id": "AUTH-DIR-SHARE",
+            "check_seq": 0,
+            "use_seq": 1,
+            "intent": "read",
+            "receipt": {
+              "receipt_id": "RC-002",
+              "pin": "handle",
+              "path": [
+                "share",
+                "audit",
+                "note.txt"
+              ],
+              "handle": {
+                "object_id": "OBJ-03",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-01",
+                "OBJ-02",
+                "OBJ-03"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-03",
+                "gen": 1
+              },
+              "op": "read",
+              "capabilities": [
+                "read"
+              ]
+            }
+          },
+          {
+            "id": "REQ-003",
+            "title": "同名新对象验收（名字回执）：旧回执只钉名字，替换后提交新句柄",
+            "authorization_id": "AUTH-DIR-SHARE",
+            "check_seq": 2,
+            "use_seq": 3,
+            "intent": "read",
+            "receipt": {
+              "receipt_id": "RC-003",
+              "pin": "name",
+              "path": [
+                "share",
+                "audit",
+                "secret.txt"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-06",
+                "gen": 1
+              },
+              "op": "read",
+              "capabilities": [
+                "read"
+              ]
+            }
+          },
+          {
+            "id": "REQ-004",
+            "title": "旧句柄脱离受准根验收：文件被跨父移出 /share，仍提交旧句柄",
+            "authorization_id": "AUTH-DIR-SHARE",
+            "check_seq": 0,
+            "use_seq": 2,
+            "intent": "read",
+            "receipt": {
+              "receipt_id": "RC-004",
+              "pin": "handle",
+              "path": [
+                "share",
+                "data.bin"
+              ],
+              "handle": {
+                "object_id": "OBJ-04",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-01",
+                "OBJ-04"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-04",
+                "gen": 1
+              },
+              "op": "read",
+              "capabilities": [
+                "read"
+              ]
+            }
+          },
+          {
+            "id": "REQ-005",
+            "title": "同名新对象验收（固定对象授权）：句柄不转移，写能力齐备",
+            "authorization_id": "AUTH-OBJ-SECRET",
+            "check_seq": 2,
+            "use_seq": 3,
+            "intent": "write",
+            "receipt": {
+              "receipt_id": "RC-005",
+              "pin": "handle",
+              "path": [
+                "share",
+                "audit",
+                "secret.txt"
+              ],
+              "handle": {
+                "object_id": "OBJ-05",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-01",
+                "OBJ-02",
+                "OBJ-05"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-05",
+                "gen": 1
+              },
+              "op": "write",
+              "capabilities": [
+                "read",
+                "write"
+              ]
+            }
+          },
+          {
+            "id": "REQ-006",
+            "title": "写入能力核验：身份与祖先合法，句柄仅 read 能力",
+            "authorization_id": "AUTH-DIR-CTL",
+            "check_seq": 5,
+            "use_seq": 6,
+            "intent": "write",
+            "receipt": {
+              "receipt_id": "RC-006",
+              "pin": "handle",
+              "path": [
+                "ctl",
+                "l1",
+                "l2",
+                "ctrl.txt"
+              ],
+              "handle": {
+                "object_id": "OBJ-10",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-07",
+                "OBJ-08",
+                "OBJ-09",
+                "OBJ-10"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-10",
+                "gen": 1
+              },
+              "op": "write",
+              "capabilities": [
+                "read"
+              ]
+            }
+          }
+        ]
+      },
+      "replay_trace": [
+        {
+          "seq": 1,
+          "event_id": "E01",
+          "type": "rename",
+          "summary": "同目录更名：/share/audit/note.txt → note-v2.txt（父子归属不变）",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-03",
+              "parent": "OBJ-02",
+              "old_name": "note.txt",
+              "new_name": "note-v2.txt",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 2,
+          "event_id": "E02",
+          "type": "move",
+          "summary": "跨父移动：/share/data.bin → /data.bin（旧句柄脱离 share 受准根）",
+          "changes": [
+            {
+              "kind": "move_entry",
+              "object": "OBJ-04",
+              "from": {
+                "parent": "OBJ-01",
+                "name": "data.bin"
+              },
+              "to": {
+                "parent": "__VROOT__",
+                "name": "data.bin"
+              },
+              "association_changed": true
+            }
+          ]
+        },
+        {
+          "seq": 3,
+          "event_id": "E03",
+          "type": "replace",
+          "summary": "同名替换：audit/secret.txt 条目由旧对象 OBJ-05 换绑为新对象 OBJ-06",
+          "changes": [
+            {
+              "kind": "replace_entry",
+              "parent": "OBJ-02",
+              "name": "secret.txt",
+              "old_object": "OBJ-05",
+              "new_object": "OBJ-06",
+              "binding_before": "OBJ-05",
+              "binding_after": "OBJ-06",
+              "same_name": true,
+              "association_changed": true
+            }
+          ]
+        },
+        {
+          "seq": 4,
+          "event_id": "E04",
+          "type": "rename",
+          "summary": "同名替换后的新对象随即更名（位于 REQ-003/005 使用水位之后）",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-06",
+              "parent": "OBJ-02",
+              "old_name": "secret.txt",
+              "new_name": "secret-new.txt",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 5,
+          "event_id": "E05",
+          "type": "rename",
+          "summary": "目录更名：/share/audit → /share/audit-logs",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-02",
+              "parent": "OBJ-01",
+              "old_name": "audit",
+              "new_name": "audit-logs",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "event_id": "E06",
+          "type": "rename",
+          "summary": "对照树第一层目录更名：ctl/l1 → ctl/layer1",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-08",
+              "parent": "OBJ-07",
+              "old_name": "l1",
+              "new_name": "layer1",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 7,
+          "event_id": "E07",
+          "type": "rename",
+          "summary": "对照树第二层目录更名：l2 → layer2",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-09",
+              "parent": "OBJ-08",
+              "old_name": "l2",
+              "new_name": "layer2",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 8,
+          "event_id": "E08",
+          "type": "rename",
+          "summary": "对照树叶文件更名：ctrl.txt → ctrl-data.txt",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-10",
+              "parent": "OBJ-09",
+              "old_name": "ctrl.txt",
+              "new_name": "ctrl-data.txt",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 9,
+          "event_id": "E09",
+          "type": "move",
+          "summary": "对照树跨层移动：ctrl-data.txt 从 layer2 上移到 layer1",
+          "changes": [
+            {
+              "kind": "move_entry",
+              "object": "OBJ-10",
+              "from": {
+                "parent": "OBJ-09",
+                "name": "ctrl-data.txt"
+              },
+              "to": {
+                "parent": "OBJ-08",
+                "name": "ctrl-data.txt"
+              },
+              "association_changed": true
+            }
+          ]
+        },
+        {
+          "seq": 10,
+          "event_id": "E10",
+          "type": "rename",
+          "summary": "受准根目录自身更名：share → share-root（对象 ID 不变）",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-01",
+              "parent": "__VROOT__",
+              "old_name": "share",
+              "new_name": "share-root",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 11,
+          "event_id": "E11",
+          "type": "rename",
+          "summary": "对照受准根更名：ctl → ctl-root",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-07",
+              "parent": "__VROOT__",
+              "old_name": "ctl",
+              "new_name": "ctl-root",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 12,
+          "event_id": "E12",
+          "type": "move",
+          "summary": "note-v2.txt 从 audit-logs 移到 share-root 根下（流末噪声事件）",
+          "changes": [
+            {
+              "kind": "move_entry",
+              "object": "OBJ-03",
+              "from": {
+                "parent": "OBJ-02",
+                "name": "note-v2.txt"
+              },
+              "to": {
+                "parent": "OBJ-01",
+                "name": "note-v2.txt"
+              },
+              "association_changed": true
+            }
+          ]
+        }
+      ],
+      "evaluation": {
+        "request_id": "REQ-004",
+        "title": "旧句柄脱离受准根验收：文件被跨父移出 /share，仍提交旧句柄",
+        "decision": "DENY",
+        "authorization_id": "AUTH-DIR-SHARE",
+        "authorization_kind": "dir",
+        "intent": "read",
+        "check_seq": 0,
+        "use_seq": 2,
+        "receipt_pin": "handle",
+        "fixture_sha256": "79fe96d7b9f5da4a7f8b942af625592f75ad49d5b3f42f775858ac014ef93ace",
+        "check_view": {
+          "resolved": true,
+          "path": [
+            "share",
+            "data.bin"
+          ],
+          "handle": {
+            "object_id": "OBJ-04",
+            "gen": 1
+          },
+          "chain_ids": [
+            "OBJ-01",
+            "OBJ-04"
+          ],
+          "chain": [
+            {
+              "object_id": "OBJ-01",
+              "kind": "dir",
+              "gen": 1,
+              "name": "share",
+              "location": [
+                "__VROOT__",
+                "share"
+              ]
+            },
+            {
+              "object_id": "OBJ-04",
+              "kind": "file",
+              "gen": 1,
+              "name": "data.bin",
+              "location": [
+                "OBJ-01",
+                "data.bin"
+              ]
+            }
+          ]
+        },
+        "use_view": {
+          "submitted_handle": {
+            "object_id": "OBJ-04",
+            "gen": 1
+          },
+          "submitted_capabilities": [
+            "read"
+          ],
+          "op": "read",
+          "submitted_chain_ids": [
+            "OBJ-04"
+          ],
+          "submitted_chain": [
+            {
+              "object_id": "OBJ-04",
+              "kind": "file",
+              "gen": 1,
+              "name": "data.bin",
+              "location": [
+                "__VROOT__",
+                "data.bin"
+              ]
+            }
+          ],
+          "object_detached": false,
+          "receipt_path_resolution": {
+            "resolved": false,
+            "path": [
+              "share",
+              "data.bin"
+            ]
+          }
+        },
+        "window": {
+          "from_seq": 0,
+          "to_seq": 2,
+          "event_ids": [
+            "E01",
+            "E02"
+          ],
+          "steps": [
+            {
+              "seq": 1,
+              "event_id": "E01",
+              "type": "rename",
+              "summary": "同目录更名：/share/audit/note.txt → note-v2.txt（父子归属不变）",
+              "labels": [
+                "name_changed"
+              ],
+              "touches_request_binding": false,
+              "changes": [
+                {
+                  "kind": "rename_entry",
+                  "object": "OBJ-03",
+                  "parent": "OBJ-02",
+                  "old_name": "note.txt",
+                  "new_name": "note-v2.txt",
+                  "association_changed": false
+                }
+              ],
+              "receipt_path_before": {
+                "resolved": true,
+                "path": [
+                  "share",
+                  "data.bin"
+                ],
+                "handle": {
+                  "object_id": "OBJ-04",
+                  "gen": 1
+                },
+                "chain_ids": [
+                  "OBJ-01",
+                  "OBJ-04"
+                ],
+                "chain": [
+                  {
+                    "object_id": "OBJ-01",
+                    "kind": "dir",
+                    "gen": 1,
+                    "name": "share",
+                    "location": [
+                      "__VROOT__",
+                      "share"
+                    ]
+                  },
+                  {
+                    "object_id": "OBJ-04",
+                    "kind": "file",
+                    "gen": 1,
+                    "name": "data.bin",
+                    "location": [
+                      "OBJ-01",
+                      "data.bin"
+                    ]
+                  }
+                ]
+              },
+              "receipt_path_after": {
+                "resolved": true,
+                "path": [
+                  "share",
+                  "data.bin"
+                ],
+                "handle": {
+                  "object_id": "OBJ-04",
+                  "gen": 1
+                },
+                "chain_ids": [
+                  "OBJ-01",
+                  "OBJ-04"
+                ],
+                "chain": [
+                  {
+                    "object_id": "OBJ-01",
+                    "kind": "dir",
+                    "gen": 1,
+                    "name": "share",
+                    "location": [
+                      "__VROOT__",
+                      "share"
+                    ]
+                  },
+                  {
+                    "object_id": "OBJ-04",
+                    "kind": "file",
+                    "gen": 1,
+                    "name": "data.bin",
+                    "location": [
+                      "OBJ-01",
+                      "data.bin"
+                    ]
+                  }
+                ]
+              },
+              "submitted_chain_after": [
+                {
+                  "object_id": "OBJ-01",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "share",
+                  "location": [
+                    "__VROOT__",
+                    "share"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-04",
+                  "kind": "file",
+                  "gen": 1,
+                  "name": "data.bin",
+                  "location": [
+                    "OBJ-01",
+                    "data.bin"
+                  ]
+                }
+              ],
+              "submitted_detached_after": false,
+              "root_contained_after": true
+            },
+            {
+              "seq": 2,
+              "event_id": "E02",
+              "type": "move",
+              "summary": "跨父移动：/share/data.bin → /data.bin（旧句柄脱离 share 受准根）",
+              "labels": [
+                "association_changed"
+              ],
+              "touches_request_binding": true,
+              "changes": [
+                {
+                  "kind": "move_entry",
+                  "object": "OBJ-04",
+                  "from": {
+                    "parent": "OBJ-01",
+                    "name": "data.bin"
+                  },
+                  "to": {
+                    "parent": "__VROOT__",
+                    "name": "data.bin"
+                  },
+                  "association_changed": true
+                }
+              ],
+              "receipt_path_before": {
+                "resolved": true,
+                "path": [
+                  "share",
+                  "data.bin"
+                ],
+                "handle": {
+                  "object_id": "OBJ-04",
+                  "gen": 1
+                },
+                "chain_ids": [
+                  "OBJ-01",
+                  "OBJ-04"
+                ],
+                "chain": [
+                  {
+                    "object_id": "OBJ-01",
+                    "kind": "dir",
+                    "gen": 1,
+                    "name": "share",
+                    "location": [
+                      "__VROOT__",
+                      "share"
+                    ]
+                  },
+                  {
+                    "object_id": "OBJ-04",
+                    "kind": "file",
+                    "gen": 1,
+                    "name": "data.bin",
+                    "location": [
+                      "OBJ-01",
+                      "data.bin"
+                    ]
+                  }
+                ]
+              },
+              "receipt_path_after": {
+                "resolved": false,
+                "path": [
+                  "share",
+                  "data.bin"
+                ]
+              },
+              "submitted_chain_after": [
+                {
+                  "object_id": "OBJ-04",
+                  "kind": "file",
+                  "gen": 1,
+                  "name": "data.bin",
+                  "location": [
+                    "__VROOT__",
+                    "data.bin"
+                  ]
+                }
+              ],
+              "submitted_detached_after": false,
+              "root_contained_after": false
+            }
+          ]
+        },
+        "findings": [
+          {
+            "code": "HANDLE_NOT_WITHIN_AUTHORIZED_ROOT",
+            "severity": "deny",
+            "message": "目录授权 AUTH-DIR-SHARE 要求提交时仍位于受准根 OBJ-01 内；提交句柄 {'object_id': 'OBJ-04', 'gen': 1} 在 use 水位(2) 实时祖先链 ['OBJ-04'] 不含受准根 OBJ-01",
+            "causal_seq": 2,
+            "event_id": "E02"
+          },
+          {
+            "code": "HANDLE_CAPABILITY_OK",
+            "severity": "info",
+            "message": "提交句柄具备 read 能力（caps=['read']）",
+            "causal_seq": null,
+            "event_id": null
+          }
+        ],
+        "deny_codes": [
+          "HANDLE_NOT_WITHIN_AUTHORIZED_ROOT"
+        ],
+        "earliest_identity_change_event": {
+          "seq": 2,
+          "event_id": "E02",
+          "type": "move",
+          "summary": "跨父移动：/share/data.bin → /data.bin（旧句柄脱离 share 受准根）"
+        },
+        "observed_identity_events": [
+          {
+            "seq": 2,
+            "event_id": "E02",
+            "type": "move",
+            "labels": [
+              "association_changed"
+            ],
+            "summary": "跨父移动：/share/data.bin → /data.bin（旧句柄脱离 share 受准根）"
+          }
+        ],
+        "evidence_id": "EV-REQ-004"
+      },
+      "evidence_sha256": "0fea29ce3bd701fd92fcb33a7c2c20ac38339c346eab080ebde757b4c280134e"
+    },
+    {
+      "schema": "file-proxy-audit-evidence/v1",
+      "scenario": "file-proxy-check-use-toctou-synthetic-v1",
+      "fixture_sha256": "79fe96d7b9f5da4a7f8b942af625592f75ad49d5b3f42f775858ac014ef93ace",
+      "request_id": "REQ-005",
+      "authorization": {
+        "id": "AUTH-OBJ-SECRET",
+        "kind": "object",
+        "target_object": "OBJ-05",
+        "target_gen": 1,
+        "operations": [
+          "read",
+          "write"
+        ],
+        "description": "固定对象授权：句柄必须绑定 OBJ-05@1，同名替换不转移"
+      },
+      "request": {
+        "id": "REQ-005",
+        "title": "同名新对象验收（固定对象授权）：句柄不转移，写能力齐备",
+        "authorization_id": "AUTH-OBJ-SECRET",
+        "check_seq": 2,
+        "use_seq": 3,
+        "intent": "write",
+        "receipt": {
+          "receipt_id": "RC-005",
+          "pin": "handle",
+          "path": [
+            "share",
+            "audit",
+            "secret.txt"
+          ],
+          "handle": {
+            "object_id": "OBJ-05",
+            "gen": 1
+          },
+          "ancestor_chain": [
+            "OBJ-01",
+            "OBJ-02",
+            "OBJ-05"
+          ]
+        },
+        "commit": {
+          "handle": {
+            "object_id": "OBJ-05",
+            "gen": 1
+          },
+          "op": "write",
+          "capabilities": [
+            "read",
+            "write"
+          ]
+        }
+      },
+      "fixture": {
+        "scenario": "file-proxy-check-use-toctou-synthetic-v1",
+        "description": "文件代理检查/使用时点核验合成场景：路径分量、父子关系变更事件、检查回执、稳定带代次句柄与访问意向均为纯内存数据。",
+        "limits": {
+          "objects": 10,
+          "events": 18,
+          "requests": 6
+        },
+        "vroot_note": "__VROOT__ 为合成文件系统虚拟锚点，不计入对象预算。",
+        "objects": [
+          {
+            "id": "OBJ-01",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "/share 受准目录根（AUTH-DIR-SHARE）"
+          },
+          {
+            "id": "OBJ-02",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "/share/audit 目录"
+          },
+          {
+            "id": "OBJ-03",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": null,
+            "role": "note.txt，更名验收对象（REQ-002）"
+          },
+          {
+            "id": "OBJ-04",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": null,
+            "role": "data.bin，跨父移出受准根对象（REQ-004）"
+          },
+          {
+            "id": "OBJ-05",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": null,
+            "role": "secret.txt 旧对象；固定对象授权目标（REQ-005）"
+          },
+          {
+            "id": "OBJ-06",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": 3,
+            "role": "E03 同名替换产生的新对象（REQ-003 提交的漂移句柄）"
+          },
+          {
+            "id": "OBJ-07",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "/ctl 两层目录对照受准根（AUTH-DIR-CTL）"
+          },
+          {
+            "id": "OBJ-08",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "对照树第一层子目录 l1"
+          },
+          {
+            "id": "OBJ-09",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "对照树第二层子目录 l2"
+          },
+          {
+            "id": "OBJ-10",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": null,
+            "role": "ctrl.txt 对照树叶文件（REQ-001/REQ-006）"
+          }
+        ],
+        "initial_entries": [
+          {
+            "parent": "__VROOT__",
+            "name": "share",
+            "object": "OBJ-01"
+          },
+          {
+            "parent": "OBJ-01",
+            "name": "audit",
+            "object": "OBJ-02"
+          },
+          {
+            "parent": "OBJ-02",
+            "name": "note.txt",
+            "object": "OBJ-03"
+          },
+          {
+            "parent": "OBJ-01",
+            "name": "data.bin",
+            "object": "OBJ-04"
+          },
+          {
+            "parent": "OBJ-02",
+            "name": "secret.txt",
+            "object": "OBJ-05"
+          },
+          {
+            "parent": "__VROOT__",
+            "name": "ctl",
+            "object": "OBJ-07"
+          },
+          {
+            "parent": "OBJ-07",
+            "name": "l1",
+            "object": "OBJ-08"
+          },
+          {
+            "parent": "OBJ-08",
+            "name": "l2",
+            "object": "OBJ-09"
+          },
+          {
+            "parent": "OBJ-09",
+            "name": "ctrl.txt",
+            "object": "OBJ-10"
+          }
+        ],
+        "authorizations": [
+          {
+            "id": "AUTH-DIR-SHARE",
+            "kind": "dir",
+            "root_object": "OBJ-01",
+            "root_path": [
+              "share"
+            ],
+            "operations": [
+              "read",
+              "write"
+            ],
+            "description": "目录根授权：提交时句柄对象的实时祖先链必须仍含 OBJ-01"
+          },
+          {
+            "id": "AUTH-DIR-CTL",
+            "kind": "dir",
+            "root_object": "OBJ-07",
+            "root_path": [
+              "ctl"
+            ],
+            "operations": [
+              "read",
+              "write"
+            ],
+            "description": "两层目录小对照根：ctl/l1/l2/ctrl.txt"
+          },
+          {
+            "id": "AUTH-OBJ-SECRET",
+            "kind": "object",
+            "target_object": "OBJ-05",
+            "target_gen": 1,
+            "operations": [
+              "read",
+              "write"
+            ],
+            "description": "固定对象授权：句柄必须绑定 OBJ-05@1，同名替换不转移"
+          }
+        ],
+        "events": [
+          {
+            "seq": 1,
+            "id": "E01",
+            "type": "rename",
+            "object": "OBJ-03",
+            "old_name": "note.txt",
+            "new_name": "note-v2.txt",
+            "summary": "同目录更名：/share/audit/note.txt → note-v2.txt（父子归属不变）"
+          },
+          {
+            "seq": 2,
+            "id": "E02",
+            "type": "move",
+            "object": "OBJ-04",
+            "from_parent": "OBJ-01",
+            "from_name": "data.bin",
+            "to_parent": "__VROOT__",
+            "to_name": "data.bin",
+            "summary": "跨父移动：/share/data.bin → /data.bin（旧句柄脱离 share 受准根）"
+          },
+          {
+            "seq": 3,
+            "id": "E03",
+            "type": "replace",
+            "parent": "OBJ-02",
+            "name": "secret.txt",
+            "old_object": "OBJ-05",
+            "new_object": "OBJ-06",
+            "summary": "同名替换：audit/secret.txt 条目由旧对象 OBJ-05 换绑为新对象 OBJ-06"
+          },
+          {
+            "seq": 4,
+            "id": "E04",
+            "type": "rename",
+            "object": "OBJ-06",
+            "old_name": "secret.txt",
+            "new_name": "secret-new.txt",
+            "summary": "同名替换后的新对象随即更名（位于 REQ-003/005 使用水位之后）"
+          },
+          {
+            "seq": 5,
+            "id": "E05",
+            "type": "rename",
+            "object": "OBJ-02",
+            "old_name": "audit",
+            "new_name": "audit-logs",
+            "summary": "目录更名：/share/audit → /share/audit-logs"
+          },
+          {
+            "seq": 6,
+            "id": "E06",
+            "type": "rename",
+            "object": "OBJ-08",
+            "old_name": "l1",
+            "new_name": "layer1",
+            "summary": "对照树第一层目录更名：ctl/l1 → ctl/layer1"
+          },
+          {
+            "seq": 7,
+            "id": "E07",
+            "type": "rename",
+            "object": "OBJ-09",
+            "old_name": "l2",
+            "new_name": "layer2",
+            "summary": "对照树第二层目录更名：l2 → layer2"
+          },
+          {
+            "seq": 8,
+            "id": "E08",
+            "type": "rename",
+            "object": "OBJ-10",
+            "old_name": "ctrl.txt",
+            "new_name": "ctrl-data.txt",
+            "summary": "对照树叶文件更名：ctrl.txt → ctrl-data.txt"
+          },
+          {
+            "seq": 9,
+            "id": "E09",
+            "type": "move",
+            "object": "OBJ-10",
+            "from_parent": "OBJ-09",
+            "from_name": "ctrl-data.txt",
+            "to_parent": "OBJ-08",
+            "to_name": "ctrl-data.txt",
+            "summary": "对照树跨层移动：ctrl-data.txt 从 layer2 上移到 layer1"
+          },
+          {
+            "seq": 10,
+            "id": "E10",
+            "type": "rename",
+            "object": "OBJ-01",
+            "old_name": "share",
+            "new_name": "share-root",
+            "summary": "受准根目录自身更名：share → share-root（对象 ID 不变）"
+          },
+          {
+            "seq": 11,
+            "id": "E11",
+            "type": "rename",
+            "object": "OBJ-07",
+            "old_name": "ctl",
+            "new_name": "ctl-root",
+            "summary": "对照受准根更名：ctl → ctl-root"
+          },
+          {
+            "seq": 12,
+            "id": "E12",
+            "type": "move",
+            "object": "OBJ-03",
+            "from_parent": "OBJ-02",
+            "from_name": "note-v2.txt",
+            "to_parent": "OBJ-01",
+            "to_name": "note-v2.txt",
+            "summary": "note-v2.txt 从 audit-logs 移到 share-root 根下（流末噪声事件）"
+          }
+        ],
+        "requests": [
+          {
+            "id": "REQ-001",
+            "title": "两层目录对照：长窗口历经更名与跨层移动，按 ID 绑定受准根",
+            "authorization_id": "AUTH-DIR-CTL",
+            "check_seq": 5,
+            "use_seq": 12,
+            "intent": "read",
+            "receipt": {
+              "receipt_id": "RC-001",
+              "pin": "handle",
+              "path": [
+                "ctl",
+                "l1",
+                "l2",
+                "ctrl.txt"
+              ],
+              "handle": {
+                "object_id": "OBJ-10",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-07",
+                "OBJ-08",
+                "OBJ-09",
+                "OBJ-10"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-10",
+                "gen": 1
+              },
+              "op": "read",
+              "capabilities": [
+                "read"
+              ]
+            }
+          },
+          {
+            "id": "REQ-002",
+            "title": "更名验收：检查后目标同目录更名，稳定句柄与祖先链不变",
+            "authorization_id": "AUTH-DIR-SHARE",
+            "check_seq": 0,
+            "use_seq": 1,
+            "intent": "read",
+            "receipt": {
+              "receipt_id": "RC-002",
+              "pin": "handle",
+              "path": [
+                "share",
+                "audit",
+                "note.txt"
+              ],
+              "handle": {
+                "object_id": "OBJ-03",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-01",
+                "OBJ-02",
+                "OBJ-03"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-03",
+                "gen": 1
+              },
+              "op": "read",
+              "capabilities": [
+                "read"
+              ]
+            }
+          },
+          {
+            "id": "REQ-003",
+            "title": "同名新对象验收（名字回执）：旧回执只钉名字，替换后提交新句柄",
+            "authorization_id": "AUTH-DIR-SHARE",
+            "check_seq": 2,
+            "use_seq": 3,
+            "intent": "read",
+            "receipt": {
+              "receipt_id": "RC-003",
+              "pin": "name",
+              "path": [
+                "share",
+                "audit",
+                "secret.txt"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-06",
+                "gen": 1
+              },
+              "op": "read",
+              "capabilities": [
+                "read"
+              ]
+            }
+          },
+          {
+            "id": "REQ-004",
+            "title": "旧句柄脱离受准根验收：文件被跨父移出 /share，仍提交旧句柄",
+            "authorization_id": "AUTH-DIR-SHARE",
+            "check_seq": 0,
+            "use_seq": 2,
+            "intent": "read",
+            "receipt": {
+              "receipt_id": "RC-004",
+              "pin": "handle",
+              "path": [
+                "share",
+                "data.bin"
+              ],
+              "handle": {
+                "object_id": "OBJ-04",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-01",
+                "OBJ-04"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-04",
+                "gen": 1
+              },
+              "op": "read",
+              "capabilities": [
+                "read"
+              ]
+            }
+          },
+          {
+            "id": "REQ-005",
+            "title": "同名新对象验收（固定对象授权）：句柄不转移，写能力齐备",
+            "authorization_id": "AUTH-OBJ-SECRET",
+            "check_seq": 2,
+            "use_seq": 3,
+            "intent": "write",
+            "receipt": {
+              "receipt_id": "RC-005",
+              "pin": "handle",
+              "path": [
+                "share",
+                "audit",
+                "secret.txt"
+              ],
+              "handle": {
+                "object_id": "OBJ-05",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-01",
+                "OBJ-02",
+                "OBJ-05"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-05",
+                "gen": 1
+              },
+              "op": "write",
+              "capabilities": [
+                "read",
+                "write"
+              ]
+            }
+          },
+          {
+            "id": "REQ-006",
+            "title": "写入能力核验：身份与祖先合法，句柄仅 read 能力",
+            "authorization_id": "AUTH-DIR-CTL",
+            "check_seq": 5,
+            "use_seq": 6,
+            "intent": "write",
+            "receipt": {
+              "receipt_id": "RC-006",
+              "pin": "handle",
+              "path": [
+                "ctl",
+                "l1",
+                "l2",
+                "ctrl.txt"
+              ],
+              "handle": {
+                "object_id": "OBJ-10",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-07",
+                "OBJ-08",
+                "OBJ-09",
+                "OBJ-10"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-10",
+                "gen": 1
+              },
+              "op": "write",
+              "capabilities": [
+                "read"
+              ]
+            }
+          }
+        ]
+      },
+      "replay_trace": [
+        {
+          "seq": 1,
+          "event_id": "E01",
+          "type": "rename",
+          "summary": "同目录更名：/share/audit/note.txt → note-v2.txt（父子归属不变）",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-03",
+              "parent": "OBJ-02",
+              "old_name": "note.txt",
+              "new_name": "note-v2.txt",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 2,
+          "event_id": "E02",
+          "type": "move",
+          "summary": "跨父移动：/share/data.bin → /data.bin（旧句柄脱离 share 受准根）",
+          "changes": [
+            {
+              "kind": "move_entry",
+              "object": "OBJ-04",
+              "from": {
+                "parent": "OBJ-01",
+                "name": "data.bin"
+              },
+              "to": {
+                "parent": "__VROOT__",
+                "name": "data.bin"
+              },
+              "association_changed": true
+            }
+          ]
+        },
+        {
+          "seq": 3,
+          "event_id": "E03",
+          "type": "replace",
+          "summary": "同名替换：audit/secret.txt 条目由旧对象 OBJ-05 换绑为新对象 OBJ-06",
+          "changes": [
+            {
+              "kind": "replace_entry",
+              "parent": "OBJ-02",
+              "name": "secret.txt",
+              "old_object": "OBJ-05",
+              "new_object": "OBJ-06",
+              "binding_before": "OBJ-05",
+              "binding_after": "OBJ-06",
+              "same_name": true,
+              "association_changed": true
+            }
+          ]
+        },
+        {
+          "seq": 4,
+          "event_id": "E04",
+          "type": "rename",
+          "summary": "同名替换后的新对象随即更名（位于 REQ-003/005 使用水位之后）",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-06",
+              "parent": "OBJ-02",
+              "old_name": "secret.txt",
+              "new_name": "secret-new.txt",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 5,
+          "event_id": "E05",
+          "type": "rename",
+          "summary": "目录更名：/share/audit → /share/audit-logs",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-02",
+              "parent": "OBJ-01",
+              "old_name": "audit",
+              "new_name": "audit-logs",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "event_id": "E06",
+          "type": "rename",
+          "summary": "对照树第一层目录更名：ctl/l1 → ctl/layer1",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-08",
+              "parent": "OBJ-07",
+              "old_name": "l1",
+              "new_name": "layer1",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 7,
+          "event_id": "E07",
+          "type": "rename",
+          "summary": "对照树第二层目录更名：l2 → layer2",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-09",
+              "parent": "OBJ-08",
+              "old_name": "l2",
+              "new_name": "layer2",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 8,
+          "event_id": "E08",
+          "type": "rename",
+          "summary": "对照树叶文件更名：ctrl.txt → ctrl-data.txt",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-10",
+              "parent": "OBJ-09",
+              "old_name": "ctrl.txt",
+              "new_name": "ctrl-data.txt",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 9,
+          "event_id": "E09",
+          "type": "move",
+          "summary": "对照树跨层移动：ctrl-data.txt 从 layer2 上移到 layer1",
+          "changes": [
+            {
+              "kind": "move_entry",
+              "object": "OBJ-10",
+              "from": {
+                "parent": "OBJ-09",
+                "name": "ctrl-data.txt"
+              },
+              "to": {
+                "parent": "OBJ-08",
+                "name": "ctrl-data.txt"
+              },
+              "association_changed": true
+            }
+          ]
+        },
+        {
+          "seq": 10,
+          "event_id": "E10",
+          "type": "rename",
+          "summary": "受准根目录自身更名：share → share-root（对象 ID 不变）",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-01",
+              "parent": "__VROOT__",
+              "old_name": "share",
+              "new_name": "share-root",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 11,
+          "event_id": "E11",
+          "type": "rename",
+          "summary": "对照受准根更名：ctl → ctl-root",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-07",
+              "parent": "__VROOT__",
+              "old_name": "ctl",
+              "new_name": "ctl-root",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 12,
+          "event_id": "E12",
+          "type": "move",
+          "summary": "note-v2.txt 从 audit-logs 移到 share-root 根下（流末噪声事件）",
+          "changes": [
+            {
+              "kind": "move_entry",
+              "object": "OBJ-03",
+              "from": {
+                "parent": "OBJ-02",
+                "name": "note-v2.txt"
+              },
+              "to": {
+                "parent": "OBJ-01",
+                "name": "note-v2.txt"
+              },
+              "association_changed": true
+            }
+          ]
+        }
+      ],
+      "evaluation": {
+        "request_id": "REQ-005",
+        "title": "同名新对象验收（固定对象授权）：句柄不转移，写能力齐备",
+        "decision": "ALLOW",
+        "authorization_id": "AUTH-OBJ-SECRET",
+        "authorization_kind": "object",
+        "intent": "write",
+        "check_seq": 2,
+        "use_seq": 3,
+        "receipt_pin": "handle",
+        "fixture_sha256": "79fe96d7b9f5da4a7f8b942af625592f75ad49d5b3f42f775858ac014ef93ace",
+        "check_view": {
+          "resolved": true,
+          "path": [
+            "share",
+            "audit",
+            "secret.txt"
+          ],
+          "handle": {
+            "object_id": "OBJ-05",
+            "gen": 1
+          },
+          "chain_ids": [
+            "OBJ-01",
+            "OBJ-02",
+            "OBJ-05"
+          ],
+          "chain": [
+            {
+              "object_id": "OBJ-01",
+              "kind": "dir",
+              "gen": 1,
+              "name": "share",
+              "location": [
+                "__VROOT__",
+                "share"
+              ]
+            },
+            {
+              "object_id": "OBJ-02",
+              "kind": "dir",
+              "gen": 1,
+              "name": "audit",
+              "location": [
+                "OBJ-01",
+                "audit"
+              ]
+            },
+            {
+              "object_id": "OBJ-05",
+              "kind": "file",
+              "gen": 1,
+              "name": "secret.txt",
+              "location": [
+                "OBJ-02",
+                "secret.txt"
+              ]
+            }
+          ]
+        },
+        "use_view": {
+          "submitted_handle": {
+            "object_id": "OBJ-05",
+            "gen": 1
+          },
+          "submitted_capabilities": [
+            "read",
+            "write"
+          ],
+          "op": "write",
+          "submitted_chain_ids": [
+            "OBJ-05"
+          ],
+          "submitted_chain": [
+            {
+              "object_id": "OBJ-05",
+              "kind": "file",
+              "gen": 1,
+              "name": null,
+              "location": null
+            }
+          ],
+          "object_detached": true,
+          "receipt_path_resolution": {
+            "resolved": true,
+            "path": [
+              "share",
+              "audit",
+              "secret.txt"
+            ],
+            "handle": {
+              "object_id": "OBJ-06",
+              "gen": 1
+            },
+            "chain_ids": [
+              "OBJ-01",
+              "OBJ-02",
+              "OBJ-06"
+            ],
+            "chain": [
+              {
+                "object_id": "OBJ-01",
+                "kind": "dir",
+                "gen": 1,
+                "name": "share",
+                "location": [
+                  "__VROOT__",
+                  "share"
+                ]
+              },
+              {
+                "object_id": "OBJ-02",
+                "kind": "dir",
+                "gen": 1,
+                "name": "audit",
+                "location": [
+                  "OBJ-01",
+                  "audit"
+                ]
+              },
+              {
+                "object_id": "OBJ-06",
+                "kind": "file",
+                "gen": 1,
+                "name": "secret.txt",
+                "location": [
+                  "OBJ-02",
+                  "secret.txt"
+                ]
+              }
+            ]
+          }
+        },
+        "window": {
+          "from_seq": 2,
+          "to_seq": 3,
+          "event_ids": [
+            "E03"
+          ],
+          "steps": [
+            {
+              "seq": 3,
+              "event_id": "E03",
+              "type": "replace",
+              "summary": "同名替换：audit/secret.txt 条目由旧对象 OBJ-05 换绑为新对象 OBJ-06",
+              "labels": [
+                "binding_replaced",
+                "same_name",
+                "association_changed"
+              ],
+              "touches_request_binding": true,
+              "changes": [
+                {
+                  "kind": "replace_entry",
+                  "parent": "OBJ-02",
+                  "name": "secret.txt",
+                  "old_object": "OBJ-05",
+                  "new_object": "OBJ-06",
+                  "binding_before": "OBJ-05",
+                  "binding_after": "OBJ-06",
+                  "same_name": true,
+                  "association_changed": true
+                }
+              ],
+              "receipt_path_before": {
+                "resolved": true,
+                "path": [
+                  "share",
+                  "audit",
+                  "secret.txt"
+                ],
+                "handle": {
+                  "object_id": "OBJ-05",
+                  "gen": 1
+                },
+                "chain_ids": [
+                  "OBJ-01",
+                  "OBJ-02",
+                  "OBJ-05"
+                ],
+                "chain": [
+                  {
+                    "object_id": "OBJ-01",
+                    "kind": "dir",
+                    "gen": 1,
+                    "name": "share",
+                    "location": [
+                      "__VROOT__",
+                      "share"
+                    ]
+                  },
+                  {
+                    "object_id": "OBJ-02",
+                    "kind": "dir",
+                    "gen": 1,
+                    "name": "audit",
+                    "location": [
+                      "OBJ-01",
+                      "audit"
+                    ]
+                  },
+                  {
+                    "object_id": "OBJ-05",
+                    "kind": "file",
+                    "gen": 1,
+                    "name": "secret.txt",
+                    "location": [
+                      "OBJ-02",
+                      "secret.txt"
+                    ]
+                  }
+                ]
+              },
+              "receipt_path_after": {
+                "resolved": true,
+                "path": [
+                  "share",
+                  "audit",
+                  "secret.txt"
+                ],
+                "handle": {
+                  "object_id": "OBJ-06",
+                  "gen": 1
+                },
+                "chain_ids": [
+                  "OBJ-01",
+                  "OBJ-02",
+                  "OBJ-06"
+                ],
+                "chain": [
+                  {
+                    "object_id": "OBJ-01",
+                    "kind": "dir",
+                    "gen": 1,
+                    "name": "share",
+                    "location": [
+                      "__VROOT__",
+                      "share"
+                    ]
+                  },
+                  {
+                    "object_id": "OBJ-02",
+                    "kind": "dir",
+                    "gen": 1,
+                    "name": "audit",
+                    "location": [
+                      "OBJ-01",
+                      "audit"
+                    ]
+                  },
+                  {
+                    "object_id": "OBJ-06",
+                    "kind": "file",
+                    "gen": 1,
+                    "name": "secret.txt",
+                    "location": [
+                      "OBJ-02",
+                      "secret.txt"
+                    ]
+                  }
+                ]
+              },
+              "submitted_chain_after": [
+                {
+                  "object_id": "OBJ-05",
+                  "kind": "file",
+                  "gen": 1,
+                  "name": null,
+                  "location": null
+                }
+              ],
+              "submitted_detached_after": true,
+              "root_contained_after": null
+            }
+          ]
+        },
+        "findings": [
+          {
+            "code": "FIXED_OBJECT_BINDING_OK",
+            "severity": "info",
+            "message": "提交句柄与固定授权对象 OBJ-05 同一（object_id+gen 一致）；同名替换只改变名字绑定，不转移稳定句柄；该对象在窗口事件中已脱离目录条目，固定对象授权按身份继续有效",
+            "causal_seq": null,
+            "event_id": null
+          },
+          {
+            "code": "HANDLE_CAPABILITY_OK",
+            "severity": "info",
+            "message": "提交句柄具备 write 能力（caps=['read', 'write']）",
+            "causal_seq": null,
+            "event_id": null
+          }
+        ],
+        "deny_codes": [],
+        "earliest_identity_change_event": null,
+        "observed_identity_events": [
+          {
+            "seq": 3,
+            "event_id": "E03",
+            "type": "replace",
+            "labels": [
+              "binding_replaced",
+              "same_name",
+              "association_changed"
+            ],
+            "summary": "同名替换：audit/secret.txt 条目由旧对象 OBJ-05 换绑为新对象 OBJ-06"
+          }
+        ],
+        "evidence_id": "EV-REQ-005"
+      },
+      "evidence_sha256": "8230f3682646ccd033f96f964905533366de7a9ad66f7446a39ed118d6dbbe9f"
+    },
+    {
+      "schema": "file-proxy-audit-evidence/v1",
+      "scenario": "file-proxy-check-use-toctou-synthetic-v1",
+      "fixture_sha256": "79fe96d7b9f5da4a7f8b942af625592f75ad49d5b3f42f775858ac014ef93ace",
+      "request_id": "REQ-006",
+      "authorization": {
+        "id": "AUTH-DIR-CTL",
+        "kind": "dir",
+        "root_object": "OBJ-07",
+        "root_path": [
+          "ctl"
+        ],
+        "operations": [
+          "read",
+          "write"
+        ],
+        "description": "两层目录小对照根：ctl/l1/l2/ctrl.txt"
+      },
+      "request": {
+        "id": "REQ-006",
+        "title": "写入能力核验：身份与祖先合法，句柄仅 read 能力",
+        "authorization_id": "AUTH-DIR-CTL",
+        "check_seq": 5,
+        "use_seq": 6,
+        "intent": "write",
+        "receipt": {
+          "receipt_id": "RC-006",
+          "pin": "handle",
+          "path": [
+            "ctl",
+            "l1",
+            "l2",
+            "ctrl.txt"
+          ],
+          "handle": {
+            "object_id": "OBJ-10",
+            "gen": 1
+          },
+          "ancestor_chain": [
+            "OBJ-07",
+            "OBJ-08",
+            "OBJ-09",
+            "OBJ-10"
+          ]
+        },
+        "commit": {
+          "handle": {
+            "object_id": "OBJ-10",
+            "gen": 1
+          },
+          "op": "write",
+          "capabilities": [
+            "read"
+          ]
+        }
+      },
+      "fixture": {
+        "scenario": "file-proxy-check-use-toctou-synthetic-v1",
+        "description": "文件代理检查/使用时点核验合成场景：路径分量、父子关系变更事件、检查回执、稳定带代次句柄与访问意向均为纯内存数据。",
+        "limits": {
+          "objects": 10,
+          "events": 18,
+          "requests": 6
+        },
+        "vroot_note": "__VROOT__ 为合成文件系统虚拟锚点，不计入对象预算。",
+        "objects": [
+          {
+            "id": "OBJ-01",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "/share 受准目录根（AUTH-DIR-SHARE）"
+          },
+          {
+            "id": "OBJ-02",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "/share/audit 目录"
+          },
+          {
+            "id": "OBJ-03",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": null,
+            "role": "note.txt，更名验收对象（REQ-002）"
+          },
+          {
+            "id": "OBJ-04",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": null,
+            "role": "data.bin，跨父移出受准根对象（REQ-004）"
+          },
+          {
+            "id": "OBJ-05",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": null,
+            "role": "secret.txt 旧对象；固定对象授权目标（REQ-005）"
+          },
+          {
+            "id": "OBJ-06",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": 3,
+            "role": "E03 同名替换产生的新对象（REQ-003 提交的漂移句柄）"
+          },
+          {
+            "id": "OBJ-07",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "/ctl 两层目录对照受准根（AUTH-DIR-CTL）"
+          },
+          {
+            "id": "OBJ-08",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "对照树第一层子目录 l1"
+          },
+          {
+            "id": "OBJ-09",
+            "kind": "dir",
+            "gen": 1,
+            "born_seq": null,
+            "role": "对照树第二层子目录 l2"
+          },
+          {
+            "id": "OBJ-10",
+            "kind": "file",
+            "gen": 1,
+            "born_seq": null,
+            "role": "ctrl.txt 对照树叶文件（REQ-001/REQ-006）"
+          }
+        ],
+        "initial_entries": [
+          {
+            "parent": "__VROOT__",
+            "name": "share",
+            "object": "OBJ-01"
+          },
+          {
+            "parent": "OBJ-01",
+            "name": "audit",
+            "object": "OBJ-02"
+          },
+          {
+            "parent": "OBJ-02",
+            "name": "note.txt",
+            "object": "OBJ-03"
+          },
+          {
+            "parent": "OBJ-01",
+            "name": "data.bin",
+            "object": "OBJ-04"
+          },
+          {
+            "parent": "OBJ-02",
+            "name": "secret.txt",
+            "object": "OBJ-05"
+          },
+          {
+            "parent": "__VROOT__",
+            "name": "ctl",
+            "object": "OBJ-07"
+          },
+          {
+            "parent": "OBJ-07",
+            "name": "l1",
+            "object": "OBJ-08"
+          },
+          {
+            "parent": "OBJ-08",
+            "name": "l2",
+            "object": "OBJ-09"
+          },
+          {
+            "parent": "OBJ-09",
+            "name": "ctrl.txt",
+            "object": "OBJ-10"
+          }
+        ],
+        "authorizations": [
+          {
+            "id": "AUTH-DIR-SHARE",
+            "kind": "dir",
+            "root_object": "OBJ-01",
+            "root_path": [
+              "share"
+            ],
+            "operations": [
+              "read",
+              "write"
+            ],
+            "description": "目录根授权：提交时句柄对象的实时祖先链必须仍含 OBJ-01"
+          },
+          {
+            "id": "AUTH-DIR-CTL",
+            "kind": "dir",
+            "root_object": "OBJ-07",
+            "root_path": [
+              "ctl"
+            ],
+            "operations": [
+              "read",
+              "write"
+            ],
+            "description": "两层目录小对照根：ctl/l1/l2/ctrl.txt"
+          },
+          {
+            "id": "AUTH-OBJ-SECRET",
+            "kind": "object",
+            "target_object": "OBJ-05",
+            "target_gen": 1,
+            "operations": [
+              "read",
+              "write"
+            ],
+            "description": "固定对象授权：句柄必须绑定 OBJ-05@1，同名替换不转移"
+          }
+        ],
+        "events": [
+          {
+            "seq": 1,
+            "id": "E01",
+            "type": "rename",
+            "object": "OBJ-03",
+            "old_name": "note.txt",
+            "new_name": "note-v2.txt",
+            "summary": "同目录更名：/share/audit/note.txt → note-v2.txt（父子归属不变）"
+          },
+          {
+            "seq": 2,
+            "id": "E02",
+            "type": "move",
+            "object": "OBJ-04",
+            "from_parent": "OBJ-01",
+            "from_name": "data.bin",
+            "to_parent": "__VROOT__",
+            "to_name": "data.bin",
+            "summary": "跨父移动：/share/data.bin → /data.bin（旧句柄脱离 share 受准根）"
+          },
+          {
+            "seq": 3,
+            "id": "E03",
+            "type": "replace",
+            "parent": "OBJ-02",
+            "name": "secret.txt",
+            "old_object": "OBJ-05",
+            "new_object": "OBJ-06",
+            "summary": "同名替换：audit/secret.txt 条目由旧对象 OBJ-05 换绑为新对象 OBJ-06"
+          },
+          {
+            "seq": 4,
+            "id": "E04",
+            "type": "rename",
+            "object": "OBJ-06",
+            "old_name": "secret.txt",
+            "new_name": "secret-new.txt",
+            "summary": "同名替换后的新对象随即更名（位于 REQ-003/005 使用水位之后）"
+          },
+          {
+            "seq": 5,
+            "id": "E05",
+            "type": "rename",
+            "object": "OBJ-02",
+            "old_name": "audit",
+            "new_name": "audit-logs",
+            "summary": "目录更名：/share/audit → /share/audit-logs"
+          },
+          {
+            "seq": 6,
+            "id": "E06",
+            "type": "rename",
+            "object": "OBJ-08",
+            "old_name": "l1",
+            "new_name": "layer1",
+            "summary": "对照树第一层目录更名：ctl/l1 → ctl/layer1"
+          },
+          {
+            "seq": 7,
+            "id": "E07",
+            "type": "rename",
+            "object": "OBJ-09",
+            "old_name": "l2",
+            "new_name": "layer2",
+            "summary": "对照树第二层目录更名：l2 → layer2"
+          },
+          {
+            "seq": 8,
+            "id": "E08",
+            "type": "rename",
+            "object": "OBJ-10",
+            "old_name": "ctrl.txt",
+            "new_name": "ctrl-data.txt",
+            "summary": "对照树叶文件更名：ctrl.txt → ctrl-data.txt"
+          },
+          {
+            "seq": 9,
+            "id": "E09",
+            "type": "move",
+            "object": "OBJ-10",
+            "from_parent": "OBJ-09",
+            "from_name": "ctrl-data.txt",
+            "to_parent": "OBJ-08",
+            "to_name": "ctrl-data.txt",
+            "summary": "对照树跨层移动：ctrl-data.txt 从 layer2 上移到 layer1"
+          },
+          {
+            "seq": 10,
+            "id": "E10",
+            "type": "rename",
+            "object": "OBJ-01",
+            "old_name": "share",
+            "new_name": "share-root",
+            "summary": "受准根目录自身更名：share → share-root（对象 ID 不变）"
+          },
+          {
+            "seq": 11,
+            "id": "E11",
+            "type": "rename",
+            "object": "OBJ-07",
+            "old_name": "ctl",
+            "new_name": "ctl-root",
+            "summary": "对照受准根更名：ctl → ctl-root"
+          },
+          {
+            "seq": 12,
+            "id": "E12",
+            "type": "move",
+            "object": "OBJ-03",
+            "from_parent": "OBJ-02",
+            "from_name": "note-v2.txt",
+            "to_parent": "OBJ-01",
+            "to_name": "note-v2.txt",
+            "summary": "note-v2.txt 从 audit-logs 移到 share-root 根下（流末噪声事件）"
+          }
+        ],
+        "requests": [
+          {
+            "id": "REQ-001",
+            "title": "两层目录对照：长窗口历经更名与跨层移动，按 ID 绑定受准根",
+            "authorization_id": "AUTH-DIR-CTL",
+            "check_seq": 5,
+            "use_seq": 12,
+            "intent": "read",
+            "receipt": {
+              "receipt_id": "RC-001",
+              "pin": "handle",
+              "path": [
+                "ctl",
+                "l1",
+                "l2",
+                "ctrl.txt"
+              ],
+              "handle": {
+                "object_id": "OBJ-10",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-07",
+                "OBJ-08",
+                "OBJ-09",
+                "OBJ-10"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-10",
+                "gen": 1
+              },
+              "op": "read",
+              "capabilities": [
+                "read"
+              ]
+            }
+          },
+          {
+            "id": "REQ-002",
+            "title": "更名验收：检查后目标同目录更名，稳定句柄与祖先链不变",
+            "authorization_id": "AUTH-DIR-SHARE",
+            "check_seq": 0,
+            "use_seq": 1,
+            "intent": "read",
+            "receipt": {
+              "receipt_id": "RC-002",
+              "pin": "handle",
+              "path": [
+                "share",
+                "audit",
+                "note.txt"
+              ],
+              "handle": {
+                "object_id": "OBJ-03",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-01",
+                "OBJ-02",
+                "OBJ-03"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-03",
+                "gen": 1
+              },
+              "op": "read",
+              "capabilities": [
+                "read"
+              ]
+            }
+          },
+          {
+            "id": "REQ-003",
+            "title": "同名新对象验收（名字回执）：旧回执只钉名字，替换后提交新句柄",
+            "authorization_id": "AUTH-DIR-SHARE",
+            "check_seq": 2,
+            "use_seq": 3,
+            "intent": "read",
+            "receipt": {
+              "receipt_id": "RC-003",
+              "pin": "name",
+              "path": [
+                "share",
+                "audit",
+                "secret.txt"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-06",
+                "gen": 1
+              },
+              "op": "read",
+              "capabilities": [
+                "read"
+              ]
+            }
+          },
+          {
+            "id": "REQ-004",
+            "title": "旧句柄脱离受准根验收：文件被跨父移出 /share，仍提交旧句柄",
+            "authorization_id": "AUTH-DIR-SHARE",
+            "check_seq": 0,
+            "use_seq": 2,
+            "intent": "read",
+            "receipt": {
+              "receipt_id": "RC-004",
+              "pin": "handle",
+              "path": [
+                "share",
+                "data.bin"
+              ],
+              "handle": {
+                "object_id": "OBJ-04",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-01",
+                "OBJ-04"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-04",
+                "gen": 1
+              },
+              "op": "read",
+              "capabilities": [
+                "read"
+              ]
+            }
+          },
+          {
+            "id": "REQ-005",
+            "title": "同名新对象验收（固定对象授权）：句柄不转移，写能力齐备",
+            "authorization_id": "AUTH-OBJ-SECRET",
+            "check_seq": 2,
+            "use_seq": 3,
+            "intent": "write",
+            "receipt": {
+              "receipt_id": "RC-005",
+              "pin": "handle",
+              "path": [
+                "share",
+                "audit",
+                "secret.txt"
+              ],
+              "handle": {
+                "object_id": "OBJ-05",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-01",
+                "OBJ-02",
+                "OBJ-05"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-05",
+                "gen": 1
+              },
+              "op": "write",
+              "capabilities": [
+                "read",
+                "write"
+              ]
+            }
+          },
+          {
+            "id": "REQ-006",
+            "title": "写入能力核验：身份与祖先合法，句柄仅 read 能力",
+            "authorization_id": "AUTH-DIR-CTL",
+            "check_seq": 5,
+            "use_seq": 6,
+            "intent": "write",
+            "receipt": {
+              "receipt_id": "RC-006",
+              "pin": "handle",
+              "path": [
+                "ctl",
+                "l1",
+                "l2",
+                "ctrl.txt"
+              ],
+              "handle": {
+                "object_id": "OBJ-10",
+                "gen": 1
+              },
+              "ancestor_chain": [
+                "OBJ-07",
+                "OBJ-08",
+                "OBJ-09",
+                "OBJ-10"
+              ]
+            },
+            "commit": {
+              "handle": {
+                "object_id": "OBJ-10",
+                "gen": 1
+              },
+              "op": "write",
+              "capabilities": [
+                "read"
+              ]
+            }
+          }
+        ]
+      },
+      "replay_trace": [
+        {
+          "seq": 1,
+          "event_id": "E01",
+          "type": "rename",
+          "summary": "同目录更名：/share/audit/note.txt → note-v2.txt（父子归属不变）",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-03",
+              "parent": "OBJ-02",
+              "old_name": "note.txt",
+              "new_name": "note-v2.txt",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 2,
+          "event_id": "E02",
+          "type": "move",
+          "summary": "跨父移动：/share/data.bin → /data.bin（旧句柄脱离 share 受准根）",
+          "changes": [
+            {
+              "kind": "move_entry",
+              "object": "OBJ-04",
+              "from": {
+                "parent": "OBJ-01",
+                "name": "data.bin"
+              },
+              "to": {
+                "parent": "__VROOT__",
+                "name": "data.bin"
+              },
+              "association_changed": true
+            }
+          ]
+        },
+        {
+          "seq": 3,
+          "event_id": "E03",
+          "type": "replace",
+          "summary": "同名替换：audit/secret.txt 条目由旧对象 OBJ-05 换绑为新对象 OBJ-06",
+          "changes": [
+            {
+              "kind": "replace_entry",
+              "parent": "OBJ-02",
+              "name": "secret.txt",
+              "old_object": "OBJ-05",
+              "new_object": "OBJ-06",
+              "binding_before": "OBJ-05",
+              "binding_after": "OBJ-06",
+              "same_name": true,
+              "association_changed": true
+            }
+          ]
+        },
+        {
+          "seq": 4,
+          "event_id": "E04",
+          "type": "rename",
+          "summary": "同名替换后的新对象随即更名（位于 REQ-003/005 使用水位之后）",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-06",
+              "parent": "OBJ-02",
+              "old_name": "secret.txt",
+              "new_name": "secret-new.txt",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 5,
+          "event_id": "E05",
+          "type": "rename",
+          "summary": "目录更名：/share/audit → /share/audit-logs",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-02",
+              "parent": "OBJ-01",
+              "old_name": "audit",
+              "new_name": "audit-logs",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "event_id": "E06",
+          "type": "rename",
+          "summary": "对照树第一层目录更名：ctl/l1 → ctl/layer1",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-08",
+              "parent": "OBJ-07",
+              "old_name": "l1",
+              "new_name": "layer1",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 7,
+          "event_id": "E07",
+          "type": "rename",
+          "summary": "对照树第二层目录更名：l2 → layer2",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-09",
+              "parent": "OBJ-08",
+              "old_name": "l2",
+              "new_name": "layer2",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 8,
+          "event_id": "E08",
+          "type": "rename",
+          "summary": "对照树叶文件更名：ctrl.txt → ctrl-data.txt",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-10",
+              "parent": "OBJ-09",
+              "old_name": "ctrl.txt",
+              "new_name": "ctrl-data.txt",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 9,
+          "event_id": "E09",
+          "type": "move",
+          "summary": "对照树跨层移动：ctrl-data.txt 从 layer2 上移到 layer1",
+          "changes": [
+            {
+              "kind": "move_entry",
+              "object": "OBJ-10",
+              "from": {
+                "parent": "OBJ-09",
+                "name": "ctrl-data.txt"
+              },
+              "to": {
+                "parent": "OBJ-08",
+                "name": "ctrl-data.txt"
+              },
+              "association_changed": true
+            }
+          ]
+        },
+        {
+          "seq": 10,
+          "event_id": "E10",
+          "type": "rename",
+          "summary": "受准根目录自身更名：share → share-root（对象 ID 不变）",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-01",
+              "parent": "__VROOT__",
+              "old_name": "share",
+              "new_name": "share-root",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 11,
+          "event_id": "E11",
+          "type": "rename",
+          "summary": "对照受准根更名：ctl → ctl-root",
+          "changes": [
+            {
+              "kind": "rename_entry",
+              "object": "OBJ-07",
+              "parent": "__VROOT__",
+              "old_name": "ctl",
+              "new_name": "ctl-root",
+              "association_changed": false
+            }
+          ]
+        },
+        {
+          "seq": 12,
+          "event_id": "E12",
+          "type": "move",
+          "summary": "note-v2.txt 从 audit-logs 移到 share-root 根下（流末噪声事件）",
+          "changes": [
+            {
+              "kind": "move_entry",
+              "object": "OBJ-03",
+              "from": {
+                "parent": "OBJ-02",
+                "name": "note-v2.txt"
+              },
+              "to": {
+                "parent": "OBJ-01",
+                "name": "note-v2.txt"
+              },
+              "association_changed": true
+            }
+          ]
+        }
+      ],
+      "evaluation": {
+        "request_id": "REQ-006",
+        "title": "写入能力核验：身份与祖先合法，句柄仅 read 能力",
+        "decision": "DENY",
+        "authorization_id": "AUTH-DIR-CTL",
+        "authorization_kind": "dir",
+        "intent": "write",
+        "check_seq": 5,
+        "use_seq": 6,
+        "receipt_pin": "handle",
+        "fixture_sha256": "79fe96d7b9f5da4a7f8b942af625592f75ad49d5b3f42f775858ac014ef93ace",
+        "check_view": {
+          "resolved": true,
+          "path": [
+            "ctl",
+            "l1",
+            "l2",
+            "ctrl.txt"
+          ],
+          "handle": {
+            "object_id": "OBJ-10",
+            "gen": 1
+          },
+          "chain_ids": [
+            "OBJ-07",
+            "OBJ-08",
+            "OBJ-09",
+            "OBJ-10"
+          ],
+          "chain": [
+            {
+              "object_id": "OBJ-07",
+              "kind": "dir",
+              "gen": 1,
+              "name": "ctl",
+              "location": [
+                "__VROOT__",
+                "ctl"
+              ]
+            },
+            {
+              "object_id": "OBJ-08",
+              "kind": "dir",
+              "gen": 1,
+              "name": "l1",
+              "location": [
+                "OBJ-07",
+                "l1"
+              ]
+            },
+            {
+              "object_id": "OBJ-09",
+              "kind": "dir",
+              "gen": 1,
+              "name": "l2",
+              "location": [
+                "OBJ-08",
+                "l2"
+              ]
+            },
+            {
+              "object_id": "OBJ-10",
+              "kind": "file",
+              "gen": 1,
+              "name": "ctrl.txt",
+              "location": [
+                "OBJ-09",
+                "ctrl.txt"
+              ]
+            }
+          ]
+        },
+        "use_view": {
+          "submitted_handle": {
+            "object_id": "OBJ-10",
+            "gen": 1
+          },
+          "submitted_capabilities": [
+            "read"
+          ],
+          "op": "write",
+          "submitted_chain_ids": [
+            "OBJ-07",
+            "OBJ-08",
+            "OBJ-09",
+            "OBJ-10"
+          ],
+          "submitted_chain": [
+            {
+              "object_id": "OBJ-07",
+              "kind": "dir",
+              "gen": 1,
+              "name": "ctl",
+              "location": [
+                "__VROOT__",
+                "ctl"
+              ]
+            },
+            {
+              "object_id": "OBJ-08",
+              "kind": "dir",
+              "gen": 1,
+              "name": "layer1",
+              "location": [
+                "OBJ-07",
+                "layer1"
+              ]
+            },
+            {
+              "object_id": "OBJ-09",
+              "kind": "dir",
+              "gen": 1,
+              "name": "l2",
+              "location": [
+                "OBJ-08",
+                "l2"
+              ]
+            },
+            {
+              "object_id": "OBJ-10",
+              "kind": "file",
+              "gen": 1,
+              "name": "ctrl.txt",
+              "location": [
+                "OBJ-09",
+                "ctrl.txt"
+              ]
+            }
+          ],
+          "object_detached": false,
+          "receipt_path_resolution": {
+            "resolved": false,
+            "path": [
+              "ctl",
+              "l1",
+              "l2",
+              "ctrl.txt"
+            ]
+          }
+        },
+        "window": {
+          "from_seq": 5,
+          "to_seq": 6,
+          "event_ids": [
+            "E06"
+          ],
+          "steps": [
+            {
+              "seq": 6,
+              "event_id": "E06",
+              "type": "rename",
+              "summary": "对照树第一层目录更名：ctl/l1 → ctl/layer1",
+              "labels": [
+                "name_changed"
+              ],
+              "touches_request_binding": true,
+              "changes": [
+                {
+                  "kind": "rename_entry",
+                  "object": "OBJ-08",
+                  "parent": "OBJ-07",
+                  "old_name": "l1",
+                  "new_name": "layer1",
+                  "association_changed": false
+                }
+              ],
+              "receipt_path_before": {
+                "resolved": true,
+                "path": [
+                  "ctl",
+                  "l1",
+                  "l2",
+                  "ctrl.txt"
+                ],
+                "handle": {
+                  "object_id": "OBJ-10",
+                  "gen": 1
+                },
+                "chain_ids": [
+                  "OBJ-07",
+                  "OBJ-08",
+                  "OBJ-09",
+                  "OBJ-10"
+                ],
+                "chain": [
+                  {
+                    "object_id": "OBJ-07",
+                    "kind": "dir",
+                    "gen": 1,
+                    "name": "ctl",
+                    "location": [
+                      "__VROOT__",
+                      "ctl"
+                    ]
+                  },
+                  {
+                    "object_id": "OBJ-08",
+                    "kind": "dir",
+                    "gen": 1,
+                    "name": "l1",
+                    "location": [
+                      "OBJ-07",
+                      "l1"
+                    ]
+                  },
+                  {
+                    "object_id": "OBJ-09",
+                    "kind": "dir",
+                    "gen": 1,
+                    "name": "l2",
+                    "location": [
+                      "OBJ-08",
+                      "l2"
+                    ]
+                  },
+                  {
+                    "object_id": "OBJ-10",
+                    "kind": "file",
+                    "gen": 1,
+                    "name": "ctrl.txt",
+                    "location": [
+                      "OBJ-09",
+                      "ctrl.txt"
+                    ]
+                  }
+                ]
+              },
+              "receipt_path_after": {
+                "resolved": false,
+                "path": [
+                  "ctl",
+                  "l1",
+                  "l2",
+                  "ctrl.txt"
+                ]
+              },
+              "submitted_chain_after": [
+                {
+                  "object_id": "OBJ-07",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "ctl",
+                  "location": [
+                    "__VROOT__",
+                    "ctl"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-08",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "layer1",
+                  "location": [
+                    "OBJ-07",
+                    "layer1"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-09",
+                  "kind": "dir",
+                  "gen": 1,
+                  "name": "l2",
+                  "location": [
+                    "OBJ-08",
+                    "l2"
+                  ]
+                },
+                {
+                  "object_id": "OBJ-10",
+                  "kind": "file",
+                  "gen": 1,
+                  "name": "ctrl.txt",
+                  "location": [
+                    "OBJ-09",
+                    "ctrl.txt"
+                  ]
+                }
+              ],
+              "submitted_detached_after": false,
+              "root_contained_after": true
+            }
+          ]
+        },
+        "findings": [
+          {
+            "code": "ROOT_CONTAINMENT_OK",
+            "severity": "info",
+            "message": "提交句柄实时祖先链包含受准根 OBJ-07（按对象 ID 核验，更名不影响）",
+            "causal_seq": null,
+            "event_id": null
+          },
+          {
+            "code": "HANDLE_CAPABILITY_DENIED",
+            "severity": "deny",
+            "message": "访问意向为 write，但提交句柄 {'object_id': 'OBJ-10', 'gen': 1} 携带能力 ['read']，缺少 write 操作能力（写入前必须核验）",
+            "causal_seq": null,
+            "event_id": null
+          }
+        ],
+        "deny_codes": [
+          "HANDLE_CAPABILITY_DENIED"
+        ],
+        "earliest_identity_change_event": null,
+        "observed_identity_events": [
+          {
+            "seq": 6,
+            "event_id": "E06",
+            "type": "rename",
+            "labels": [
+              "name_changed"
+            ],
+            "summary": "对照树第一层目录更名：ctl/l1 → ctl/layer1"
+          }
+        ],
+        "evidence_id": "EV-REQ-006"
+      },
+      "evidence_sha256": "6589c3a2093360864c43342e973e0d0a8c371c7a43eaee3f995e5c64eebec836"
+    }
+  ]
+}
